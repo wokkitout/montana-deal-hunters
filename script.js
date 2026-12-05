@@ -57,7 +57,10 @@
 
     [catSel, storeSel].forEach(function (el) { if (el) el.addEventListener('change', apply); });
     if (sortSel) sortSel.addEventListener('change', function () { sortCards(); apply(); });
-    if (searchIn) searchIn.addEventListener('input', apply);
+    if (searchIn) searchIn.addEventListener('input', function () {
+      if (hSearch && hSearch.value !== searchIn.value) hSearch.value = searchIn.value;
+      apply();
+    });
     if (hSearch) hSearch.addEventListener('input', function () {
       if (searchIn) { searchIn.value = hSearch.value; apply(); }
     });
