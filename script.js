@@ -32,11 +32,14 @@
       var cat = catSel ? catSel.value : 'all';
       var store = storeSel ? storeSel.value : 'all';
       var q = (searchIn ? searchIn.value : '').trim().toLowerCase();
+      var words = q ? q.split(/\s+/) : [];
       var shown = 0;
       cards.forEach(function (c) {
+        var hay = ((c.dataset.title || '') + ' ' + (c.dataset.store || '') + ' ' + c.textContent).toLowerCase();
+        var qok = words.every(function (w) { return hay.indexOf(w) !== -1; });
         var ok = (cat === 'all' || c.dataset.cat === cat) &&
                  (store === 'all' || c.dataset.store === store) &&
-                 (!q || (c.dataset.title || '').toLowerCase().indexOf(q) !== -1);
+                 qok;
         c.classList.toggle('hidden', !ok);
         if (ok) shown++;
       });
@@ -61,13 +64,20 @@
     apply();
   }
 
-  // Header search submits to the home feed with ?q=
+  // Header search: filter in place on the home feed, or go home with ?q= elsewhere
   var hForm = document.getElementById('h-form');
-  if (hForm && !document.getElementById('feed')) {
+  if (hForm) {
     hForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = document.getElementById('h-search').value.trim();
-      window.location.href = 'index.html' + (v ? '?q=' + encodeURIComponent(v) : '');
+      var fSearch = document.getElementById('f-search');
+      if (document.getElementById('feed') && fSearch) {
+        fSearch.value = v;
+        fSearch.dispatchEvent(new Event('input'));
+        document.getElementById('feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.location.href = 'index.html' + (v ? '?q=' + encodeURIComponent(v) : '');
+      }
     });
   }
 
