@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wokkitout.github.io/montana-deal-hunters/sitemap.xml
+Sitemap: https://montanadealhunters.com/sitemap.xml
