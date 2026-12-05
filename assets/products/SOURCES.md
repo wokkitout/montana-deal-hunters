@@ -34,5 +34,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | The Windmill & Bar 51 prawn special (Local Eats) | prawn-basket.jpg | https://zjedz.my/steakownia-olsztyn (generic fried prawn basket photo) |
 | MacKenzie River Pizza (Local Eats) | pizza.jpg | https://mentor-oh.opendi.us/5790446.html (generic pepperoni pizza photo) |
 | The Montana Club happy hour (Local Eats) | happy-hour.jpg | https://www.sacconews.com/ (generic cocktails and appetizers bar photo) |
-| Shipton's Big R storefront (Hardin) | ranch-store.jpg | https://Www.mylocalservices.com/Tractor+Supply+Co-Bandera-Texas-22794300.html (generic feed and farm store aisle photo) |
-| Murdoch's Ranch & Home storefront (Hardin) | western-store.jpg | https://www.levinmgt.com/levinproperties/somerset-shopping-center/ (generic western store boot display photo) |
+| Shipton's Big R storefront | ranch-store.jpg | https://Www.mylocalservices.com/Tractor+Supply+Co-Bandera-Texas-22794300.html (generic feed and farm store aisle photo) |
+| Murdoch's Ranch & Home storefront | western-store.jpg | https://www.levinmgt.com/levinproperties/somerset-shopping-center/ (generic western store boot display photo) |
