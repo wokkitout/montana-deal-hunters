@@ -1,0 +1,38 @@
+# Product Photo Sources
+
+Each image in this folder was found with image search on Dec 5, 2026, downloaded,
+and resized locally (max 640px, JPEG). Product name -> local file -> source page.
+
+| Product / entry | File | Source page |
+|---|---|---|
+| Husky 268-Piece Mechanics Tool Set | husky-tool-set.jpg | https://www.beautsgo.com/shopdetail/34465268913 (image: Home Depot CDN, images.thdstatic.com) |
+| All-Weather Floor Mats, Ford F-150 Crew Cab | f150-floor-mats.jpg | https://www.desertcart.in/products/710442088-floor-mats-for-ford-f150-2015-2026-supercrew-lightning-2022 (image: Amazon media) |
+| Mobil 1 Full Synthetic 5W-30, 5 Quart | mobil-1-oil.jpg | https://dancetime.pt/?items/E2522448504/ (image: Walmart rich media CDN) |
+| Carhartt Insulated Composite-Toe Work Boots | carhartt-work-boots.jpg | https://www.desertcart.ma/products/209798979-carharttunisexs-rugged-flex-waterproof-insulated-pr-8-composite-toe-work (image: Amazon media) |
+| Tide Liquid Laundry Detergent, 154 oz | tide-detergent.jpg | https://www.canadiantire.ca/en/pdp/tide-liquid-laundry-detergent-original-107-loads-4-55-l-1531570p.html |
+| Kids' Heavyweight Winter Coat | kids-winter-coat.jpg | Walmart product image CDN (i5.walmartimages.com) |
+| Vortex Diamondback HD 10x42 Binoculars | vortex-binoculars.jpg | https://lancasterarchery.com/collections/vortex-optics/products/vortex-diamondback-hd-binocular-10x42 |
+| Milwaukee M12 Heated Jacket Kit | milwaukee-heated-jacket.jpg | http://www.imaginedlandscapes.com/?i=270325611 (image: Amazon media) |
+| Mr. Heater Portable Buddy Propane Heater | mr-heater-buddy.jpg | https://www.summitracing.com/parts/mrh-f232000 |
+| Producer's Pride 12% Horse Feed, 50 lb | horse-feed.jpg | https://livesearch.shop.tractorsupply.com/tsc/product/producers-pride-rolled-oats-50-lb (image: Tractor Supply media; Producer's Pride 50 lb feed bag) |
+| All-Stock Cattle Mineral, 50 lb | cattle-mineral.jpg | https://www.chewy.com/purina-all-purpose-cattle-mineral-50/product-reviews/3542574 |
+| Dry Dog Food, 55 lb Bag | dog-food.jpg | Tractor Supply Co. product image CDN (media.tractorsupply.com; Pedigree dry dog food bag) |
+| Samsung Galaxy A-Series 5G Smartphone | samsung-galaxy.jpg | https://www.globaldata.pt/smartphone-samsung-galaxy-a36-5g-6.6-8-256gb-120hz-light-violet/SM-A366BLVGEUB.html |
+| Noise-Canceling Bluetooth Trucker Headset | trucker-headset.jpg | https://www.amazon.com/dp/B09VC5JFQQ/ref=cm_sw_r_as_gl_api_gl_i_94MTH9Y9YF6QEDDAV6SV |
+| 12V Portable Fridge/Freezer, 23 Quart | cab-fridge.jpg | https://www.walmart.com/ip/15L-Car-Refrigerator-12V-24V-110V-Hot-Cold-Portable-Electric-Cool-Box-Mini-Fridge-Quiet-Camping-Freezer-Vehicle-Truck-RV-Boat-Fast-Cooling-Car-Home-U/14880022761 |
+| Heavy-Duty Tire Chains, Pickup/SUV Set | tire-chains.jpg | https://www.mac.bid/products/B0DHTMWRKP (image: Amazon media) |
+| 20-Inch LED Light Bar, Spot/Flood Combo | led-light-bar.jpg | https://realtruck.com/p/bright-earth-20-led-light-bar/ |
+| DeWalt 20V MAX Impact Driver Kit | dewalt-impact-driver.jpg | https://www.canadiantire.ca/en/pdp/dewalt-dcf887m2-20v-max-xr-3-speed-brushless-impact-driver-kit-1-4-in-4-0ah-5742034p.html |
+| Mechanic Work Gloves, 12 Pairs | work-gloves.jpg | https://hmrsports.ca/product/m-g-6504/ |
+| Bath Tissue, 45 Mega Rolls (Bulk Pack) | bath-tissue.jpg | https://www.walmart.com/ip/Great-Value-Soft-Strong-Premium-Toilet-Paper-6-Mega-Rolls-380-Sheets-per-Roll/20048624768 |
+| Diapers Big Box, Size 4 | diapers.jpg | https://dev.youngvic.org/hello-bello-diapers-size-4-2237-lbs-wild-cats-84-count-value-pack/ (image: Walmart CDN; Hello Bello size 4 big box) |
+| Insulated Hunting Boots, 800-Gram | hunting-boots.jpg | https://www.desertcart.com.om/amp/products/200773698-guide-gear-mens-waterproof-hunting-boots-insulated-rubber-rain-ankle-fit-boots-800-gram (image: Amazon media) |
+| Disposable Hand Warmers, 40 Pairs | hand-warmers.jpg | https://www.irisusainc.com/collections/all?page=16 |
+| Portable Jump Starter & Power Bank, 1500A | jump-starter.jpg | https://rakutenz.web.app/bawuki-ジャンプ-スターター-車.html (image: AliExpress CDN) |
+| Applebee's Dining Credit (Billings + Local Eats) | applebees-burger.jpg | https://fraumoeller.com/ (generic burger and fries restaurant photo) |
+| Restaurant.com eGift Card (Local Eats) | gift-card.jpg | http://www.facilipay.io/for/restaurants (generic restaurant gift card photo) |
+| The Windmill & Bar 51 prawn special (Local Eats) | prawn-basket.jpg | https://zjedz.my/steakownia-olsztyn (generic fried prawn basket photo) |
+| MacKenzie River Pizza (Local Eats) | pizza.jpg | https://mentor-oh.opendi.us/5790446.html (generic pepperoni pizza photo) |
+| The Montana Club happy hour (Local Eats) | happy-hour.jpg | https://www.sacconews.com/ (generic cocktails and appetizers bar photo) |
+| Shipton's Big R storefront (Hardin) | ranch-store.jpg | https://Www.mylocalservices.com/Tractor+Supply+Co-Bandera-Texas-22794300.html (generic feed and farm store aisle photo) |
+| Murdoch's Ranch & Home storefront (Hardin) | western-store.jpg | https://www.levinmgt.com/levinproperties/somerset-shopping-center/ (generic western store boot display photo) |
