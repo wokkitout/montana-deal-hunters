@@ -1,5 +1,5 @@
 :root{
-  --navy:#12284b; --navy2:#0c1c36; --orange:#e8760a; --orange-d:#c85f00;
+  --navy:#12284b; --navy2:#0c1c36; --orange:#e8760a;--orange-btn:#bc5800; --orange-d:#c85f00;
   --green:#2e6b34; --green-d:#1f4d24; --cream:#fdf8ef; --ink:#1c2430;
   --muted:#5a6572; --line:#dde2e8; --card:#ffffff; --bg:#f4f1ea;
 }
@@ -27,15 +27,15 @@ nav.main a{color:#dbe4f0;text-decoration:none;font-size:.9rem;font-weight:600;pa
 nav.main a:hover,nav.main a[aria-current]{color:#fff;background:rgba(255,255,255,.08)}
 
 /* Hero */
-.hero{background:linear-gradient(135deg,var(--navy) 0%,#1d406e 70%,var(--green-d) 130%);color:#fff;padding:20px 0 16px}
+.hero{background:var(--navy);color:#fff;padding:20px 0 16px}
 .hero h1{margin:0 0 4px;font-size:1.7rem;line-height:1.15}
 .hero .tag{margin:0 0 12px;font-size:1rem;color:#e8eefb}
 .hero-row{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}
 .btn{display:inline-flex;align-items:center;gap:8px;border-radius:9px;padding:11px 16px;font-weight:700;text-decoration:none;font-size:.98rem;border:0;cursor:pointer}
 .btn-fb{background:#1877f2;color:#fff}
 .btn-fb:hover{background:#0f66d6}
-.btn-orange{background:var(--orange);color:#fff}
-.btn-orange:hover{background:var(--orange-d)}
+.btn-orange{background:var(--orange-btn);color:#fff}
+.btn-orange:hover{background:#a84e00}
 .btn-green{background:var(--green);color:#fff}
 .btn-green:hover{background:var(--green-d)}
 .emailpill{background:#fff;border-radius:9px;padding:8px;display:flex;gap:8px;flex:1 1 300px;max-width:520px}
@@ -152,7 +152,7 @@ footer.site .fine{font-size:.8rem;color:#93a5bf;max-width:760px}
 .sold{font-size:.78rem;font-weight:700;color:var(--green-d)}
 .toolbar .brackets{margin-top:8px}
 .brackets-label{font-size:.85rem;font-weight:700;color:var(--muted)}
-.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--ink)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;min-height:44px;display:inline-flex;align-items:center;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--ink)}
 .chip:hover{border-color:var(--orange)}
 .chip.active{background:var(--green);border-color:var(--green);color:#fff}
 .signup-block .emailpill{border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.06)}
@@ -172,10 +172,10 @@ article.page .prices .save{font-size:1.15rem}
    column of feed-post cards at every width. FY grid and other pages keep
    the .feed grid. ID selectors outrank the .feed/.ph rules, incl. mobile. */
 #feed{display:flex;flex-direction:column;gap:19px;max-width:580px;margin:0 auto;padding:10px 0 20px}
-#feed .ph{height:260px}
+#feed .ph{height:260px;background:#f4f1ea}
 #feed-sentinel{height:1px;max-width:580px;margin:0 auto}
-.stream-btn{background:var(--orange);color:#fff;border:0;font-weight:700;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:.95rem}
-.stream-btn:hover{background:var(--orange-d)}
+.stream-btn{background:var(--orange-btn);color:#fff;border:0;font-weight:700;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:.95rem}
+.stream-btn:hover{background:#a84e00}
 #feed-more{display:block;margin:2px auto 20px}
 .endcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 18px;text-align:center;max-width:580px;margin:0 auto 20px}
 .endcard .ec-title{font-weight:700;font-size:1.05rem;margin:0 0 6px;color:var(--navy)}
@@ -191,8 +191,11 @@ article.page .prices .save{font-size:1.15rem}
 .stream-head{font-size:.8rem;font-weight:800;letter-spacing:1.2px;color:var(--navy);text-transform:uppercase;padding:6px 2px 0}
 .pickup-stamp{font-weight:700;color:var(--green-d)}
 .logo-tile{height:130px;position:relative;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.logo-tile img{display:block;max-width:72%;max-height:60%;width:auto;height:auto}
+.logo-tile img{display:block;width:72%;height:auto;max-height:78%;object-fit:contain}
+.logo-tile img.logo-wide{width:56%}
 #feed .logo-tile{height:260px}
 .logo-tile .cat{position:absolute;left:10px;bottom:8px;max-width:calc(100% - 20px);font-size:.72rem;font-weight:700;background:var(--navy);color:#fff;padding:3px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
 .ph-mono{display:flex;align-items:center;justify-content:center;background:#eef6ee}
 .ph-mono .mono{color:var(--navy);text-shadow:none;font-size:2.1rem;line-height:1.15;padding:0 14px;text-align:center}
+
+.btn-sample{background:#e8e4da!important;color:#5a6472!important;cursor:default}

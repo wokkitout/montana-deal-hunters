@@ -625,7 +625,7 @@
         fSearch.dispatchEvent(new Event('input'));
         document.getElementById('feed').scrollIntoView({ behavior: 'smooth', block: 'start' });
       } else {
-        window.location.href = 'index.html' + (v ? '?q=' + encodeURIComponent(v) : '');
+        window.location.href = '/index.html' + (v ? '?q=' + encodeURIComponent(v) : '');
       }
     });
   }
@@ -635,6 +635,7 @@
   // instead, and say why on the button itself.
   document.querySelectorAll('a[href="#"]').forEach(function (a) {
     a.setAttribute('aria-disabled', 'true');
+    if (a.classList.contains('btn')) { a.classList.add('btn-sample'); a.textContent = 'Sample - live link coming'; }
     a.addEventListener('click', function (e) {
       e.preventDefault();
       if (!a.dataset.sampleNote) {
@@ -651,7 +652,7 @@
       var input = f.querySelector('input[type="email"]');
       var note = document.getElementById('email-note');
       if (input && input.value) {
-        if (note) note.textContent = 'Thanks! The email list opens with the full launch - you are on the list for ' + input.value + '.';
+        if (note) note.textContent = 'The list opens with the full launch. To get on it today, email montanadealhunters@gmail.com and I will add you personally.';
         input.value = '';
       }
     });

@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
 <link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#152454">
+<meta name="theme-color" content="#12284b">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Montana Deal Hunters">
 <meta property="og:title" content="Montana Deals, Checked Daily | Montana Deal Hunters">
@@ -33,11 +33,13 @@
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"Montana deals checked daily","itemListElement":[
-{"@type":"ListItem","position":1,"name":"Husky 268-piece mechanics tool set at Home Depot"},
-{"@type":"ListItem","position":2,"name":"Ford F-150 all-weather floor mats at Amazon"},
-{"@type":"ListItem","position":3,"name":"Carhartt insulated work boots at Boot Barn"},
-{"@type":"ListItem","position":4,"name":"Vortex 10x42 binoculars at Bass Pro Shops and Cabela's"},
-{"@type":"ListItem","position":5,"name":"Trucker Bluetooth headset at Amazon"}]}
+{"@type":"ListItem","position":1,"name":"EcoFlow DELTA 3 Classic Power Station","url":"https://montanadealhunters.com/deals/ecoflow-delta-3-classic.html"},
+{"@type":"ListItem","position":2,"name":"Shark Stratos Cordless Vacuum","url":"https://montanadealhunters.com/deals/shark-stratos-cordless-vacuum.html"},
+{"@type":"ListItem","position":3,"name":"Bose QuietComfort Headphones","url":"https://montanadealhunters.com/deals/bose-quietcomfort-headphones.html"},
+{"@type":"ListItem","position":4,"name":"Milwaukee M18 FUEL Chainsaw","url":"https://montanadealhunters.com/deals/milwaukee-m18-fuel-chainsaw.html"},
+{"@type":"ListItem","position":5,"name":"EcoFlow 175W Solar Panel","url":"https://montanadealhunters.com/deals/ecoflow-175w-solar-panel.html"},
+{"@type":"ListItem","position":6,"name":"Soundcore P41i Earbuds","url":"https://montanadealhunters.com/deals/soundcore-p41i-earbuds.html"},
+{"@type":"ListItem","position":7,"name":"Native Thin Mints Body Wash","url":"https://montanadealhunters.com/deals/native-thin-mints-body-wash.html"}]}
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-QLYBRQ2NZH"></script>
@@ -51,7 +53,7 @@
 <body>
 <header class="site">
   <div class="hbar">
-    <a class="logo" href="index.html"><img src="assets/logo.webp" alt="Montana Deal Hunters bear logo holding a price tag" width="42" height="42"><span><b>Montana Deal Hunters</b></span></a>
+    <a class="logo" href="index.html"><img src="assets/logo-96.webp" alt="Montana Deal Hunters bear logo holding a price tag" width="42" height="42"><span><b>Montana Deal Hunters</b></span></a>
     <form class="hsearch" id="h-form" role="search">
       <input id="h-search" type="search" placeholder="Search Montana deals..." aria-label="Search deals">
       <button type="submit">Search</button>
@@ -72,6 +74,7 @@
   <h1>Montana Deals, Checked Daily</h1>
   <p class="tag">Montana's discount mall. Real deals from the stores you already shop, checked daily.</p>
   <div class="hero-row">
+    <a class="btn btn-orange" href="#feed">See today's deals</a>
     <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=61597139195132" rel="noopener">Follow on Facebook</a>
   </div>
 </div></div>
@@ -103,10 +106,11 @@
     <label for="f-store">Store</label>
     <select id="f-store">
       <option value="all">All stores</option>
+      <option>eBay</option>
       <option>Amazon</option><option>Walmart</option><option>Target</option>
       <option>Home Depot</option><option>Tractor Supply</option><option>Lowe's</option>
       <option>Best Buy</option><option>Chewy</option><option>Kohl's</option>
-      <option>Boot Barn</option><option>TJ Maxx</option><option>Marshalls</option>
+      <option>Boot Barn</option>
       <option>Bass Pro/Cabela's</option><option>Groupon</option>
     </select>
     <label for="f-sort">Sort</label>
@@ -261,7 +265,7 @@
     </article>
 
     <article class="card" data-cat="locals" data-store="Murdoch's Ranch &amp; Home" data-price="" data-save="0" data-pickup="billings" data-title="Murdoch's Ranch and Home Billings boots workwear ranch locals">
-      <div class="logo-tile"><img src="assets/logos/murdochs.png" alt="Murdoch's Ranch & Home Supply logo" loading="lazy"><span class="cat">Locals</span></div>
+      <div class="logo-tile"><img class="logo-wide" src="assets/logos/murdochs.png" alt="Murdoch's Ranch & Home Supply logo" loading="lazy"><span class="cat">Locals</span></div>
       <div class="body"><h3>Murdoch's Ranch &amp; Home</h3>
         <p class="benefit">Boots, workwear, and ranch supplies on the Billings run.</p>
         <div class="meta"><span class="store">Murdoch's Ranch &amp; Home</span><span class="pickup-stamp"></span></div>
@@ -549,8 +553,8 @@
       <a class="tile store-tile" href="index.html?store=Chewy"><span class="wm">Chewy</span><span>Pet and ranch dog food, shipped</span></a>
       <a class="tile store-tile" href="index.html?store=Kohl's"><span class="wm">Kohl's</span><span>Kids' coats and family clothing</span></a>
       <a class="tile store-tile" href="index.html?store=Boot%20Barn"><span class="wm">Boot Barn</span><span>Work boots and western wear</span></a>
-      <a class="tile store-tile" href="index.html?store=TJ%20Maxx"><span class="wm">TJ Maxx</span><span>Billings Run stop, name brands off-price</span></a>
-      <a class="tile store-tile" href="index.html?store=Marshalls"><span class="wm">Marshalls</span><span>Billings Run stop, off-price finds</span></a>
+      <a class="tile store-tile" href="billings.html"><span class="wm">TJ Maxx</span><span>Billings Run stop, name brands off-price</span></a>
+      <a class="tile store-tile" href="billings.html"><span class="wm">Marshalls</span><span>Billings Run stop, off-price finds</span></a>
       <a class="tile store-tile" href="index.html?store=Bass%20Pro%2FCabela's"><span class="wm">Bass Pro / Cabela's</span><span>Hunting and fishing gear</span></a>
       <a class="tile store-tile" href="local-eats.html"><span class="wm">Groupon</span><span>Billings restaurant deals and dining credit</span></a>
       <a class="tile store-tile" href="billings.html#groceries"><span class="wm">WinCo</span><span>Billings groceries, open 24 hours</span></a>
