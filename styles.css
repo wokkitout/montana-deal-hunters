@@ -4,7 +4,7 @@
   --muted:#5a6572; --line:#dde2e8; --card:#ffffff; --bg:#f4f1ea;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   background:var(--bg);color:var(--ink);line-height:1.45}
 a{color:var(--green-d)}
@@ -46,7 +46,7 @@ nav.main a:hover,nav.main a[aria-current]{color:#fff;background:rgba(255,255,255
 .disclosure-line a{color:#6b4a12;font-weight:700}
 
 /* Feed toolbar */
-.toolbar{position:sticky;top:57px;z-index:15;background:var(--bg);padding:12px 0 6px}
+.toolbar{position:sticky;top:97px;z-index:15;background:var(--bg);padding:12px 0 6px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
 .toolbar .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .toolbar select,.toolbar input{border:1px solid var(--line);border-radius:8px;padding:10px;font-size:.95rem;background:#fff}
 .toolbar label{font-size:.85rem;font-weight:700;color:var(--muted)}
@@ -130,7 +130,7 @@ footer.site .fine{font-size:.8rem;color:#93a5bf;max-width:760px}
   .feed{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
   .ph{height:104px}
   .ph .mono{font-size:1.9rem}
-  .toolbar{top:56px}
+  .toolbar{top:97px}
   .emailpill{flex:1 1 100%;max-width:none}
 }
 
@@ -159,3 +159,17 @@ article.page .prices .save{font-size:1.15rem}
 .noresults .nr-sub{color:var(--muted);margin:0 0 12px}
 .noresults .nr-btn{background:var(--orange);color:#fff;border:0;font-weight:700;padding:9px 18px;border-radius:8px;cursor:pointer;font-size:.95rem}
 .noresults .nr-btn:hover{background:var(--orange-d)}
+
+/* Doom-scroll stream (Dec 6, 2026): the main feed only - single centered
+   column of feed-post cards at every width. FY grid and other pages keep
+   the .feed grid. ID selectors outrank the .feed/.ph rules, incl. mobile. */
+#feed{display:flex;flex-direction:column;gap:19px;max-width:580px;margin:0 auto;padding:10px 0 20px}
+#feed .ph{height:260px}
+#feed-sentinel{height:1px;max-width:580px;margin:0 auto}
+.stream-btn{background:var(--orange);color:#fff;border:0;font-weight:700;padding:10px 20px;border-radius:8px;cursor:pointer;font-size:.95rem}
+.stream-btn:hover{background:var(--orange-d)}
+#feed-more{display:block;margin:2px auto 20px}
+.endcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 18px;text-align:center;max-width:580px;margin:0 auto 20px}
+.endcard .ec-title{font-weight:700;font-size:1.05rem;margin:0 0 6px;color:var(--navy)}
+.endcard .ec-sub{color:var(--muted);margin:0 0 12px}
+.endcard .ec-links{margin:12px 0 0}

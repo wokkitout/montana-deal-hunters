@@ -231,32 +231,92 @@
       apply();
     });
 
+    // Doom-scroll batching: a visibility layer ON TOP of the filter logic.
+    // apply() means "filter state changed" (department, store, search,
+    // bracket, sort, shuffle, reset), so it rebuilds the matching set in
+    // current DOM order and restarts the stream at the first batch. The
+    // sentinel observer (or the fallback button) extends the batch in
+    // place via revealMore() without touching filter state. FY scoring
+    // reads the full `cards` array, never the batch, so it is unaffected.
+    var BATCH = 5;
+    var revealed = BATCH;
+    var matching = [];
+    var lastQ = '';
+    var sentinel = document.getElementById('feed-sentinel');
+    var endCard = document.getElementById('feed-end');
+    var moreBtn = document.getElementById('feed-more');
+    var canObserve = 'IntersectionObserver' in window;
+
+    function paint() {
+      cards.forEach(function (c) { c.classList.add('hidden'); });
+      matching.forEach(function (c, i) {
+        c.classList.toggle('hidden', i >= revealed);
+      });
+      if (countEl) countEl.textContent = matching.length + ' deal' + (matching.length === 1 ? '' : 's');
+      noRes.classList.toggle('hidden', matching.length !== 0);
+      if (matching.length === 0) {
+        noRes.querySelector('.nr-sub').textContent = lastQ
+          ? 'Nothing for "' + lastQ + '" right now. New deals land daily, or browse everything we have:'
+          : 'Try clearing the category, store or price filter, or browse everything we have:';
+      }
+      var done = matching.length > 0 && revealed >= matching.length;
+      if (endCard) endCard.classList.toggle('hidden', !done);
+      if (sentinel) sentinel.classList.toggle('hidden', done || matching.length === 0);
+      if (moreBtn) moreBtn.classList.toggle('hidden', canObserve || done || matching.length === 0);
+    }
+
     function apply() {
       var cat = catSel ? catSel.value : 'all';
       var store = storeSel ? storeSel.value : 'all';
       var q = (searchIn ? searchIn.value : '').trim().toLowerCase();
       var words = q ? q.split(/\s+/) : [];
-      var shown = 0;
-      cards.forEach(function (c) {
+      lastQ = q;
+      // Match in current DOM order so the batch follows what sort produced.
+      var domCards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+      matching = domCards.filter(function (c) {
         var qok = words.every(function (w) {
           var ts = termsFor(w);
           return ts.some(function (t) { return c._hay.indexOf(t) !== -1; });
         });
-        var ok = (cat === 'all' || c.dataset.cat === cat) &&
-                 (store === 'all' || c.dataset.store === store) &&
-                 inBracket(+c.dataset.price) &&
-                 qok;
-        c.classList.toggle('hidden', !ok);
-        if (ok) shown++;
+        return (cat === 'all' || c.dataset.cat === cat) &&
+               (store === 'all' || c.dataset.store === store) &&
+               inBracket(+c.dataset.price) &&
+               qok;
       });
-      if (countEl) countEl.textContent = shown + ' deal' + (shown === 1 ? '' : 's');
-      noRes.classList.toggle('hidden', shown !== 0);
-      if (shown === 0) {
-        noRes.querySelector('.nr-sub').textContent = q
-          ? 'Nothing for "' + q + '" right now. New deals land daily, or browse everything we have:'
-          : 'Try clearing the category, store or price filter, or browse everything we have:';
-      }
+      revealed = BATCH;
+      paint();
     }
+
+    function revealMore() {
+      if (revealed >= matching.length) return;
+      revealed += BATCH;
+      paint();
+    }
+
+    if (canObserve && sentinel) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) revealMore();
+      }, { rootMargin: '600px' });
+      io.observe(sentinel);
+    }
+    if (moreBtn) moreBtn.addEventListener('click', revealMore);
+
+    // End-of-feed shuffle: the 7 real deals keep their anchor order at the
+    // top; only the SAMPLE cards below them change order. Then the stream
+    // restarts at the first batch and scrolls back to the feed top.
+    var shuffleBtn = document.getElementById('shuffle-btn');
+    if (shuffleBtn) shuffleBtn.addEventListener('click', function () {
+      var reals = baseOrder.filter(isAffiliate);
+      var samples = baseOrder.filter(function (c) { return !isAffiliate(c); });
+      for (var i = samples.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = samples[i]; samples[i] = samples[j]; samples[j] = t;
+      }
+      reals.concat(samples).forEach(function (c) { grid.appendChild(c); });
+      if (sortSel) sortSel.value = 'featured';
+      apply();
+      grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
 
     function sortCards() {
       var mode = sortSel ? sortSel.value : 'featured';
