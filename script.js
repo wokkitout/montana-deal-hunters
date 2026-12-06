@@ -107,18 +107,42 @@
     function cardHubs(c) {
       return (c.dataset.pickup || '').split(/\s+/).filter(function (h) { return !!h; });
     }
+    // A card is a pickup card if it carries ANY pickup hub, not just the
+    // visitor's own hub: a Hardin visitor still drives to Billings for a
+    // Sam's Club run, so Billings locals are pickup cards too, just
+    // farther away. Shipped cards are the ones with no data-pickup at all.
     function isPickup(c) {
-      return !!zipHub && cardHubs(c).indexOf(zipHub) !== -1;
+      return cardHubs(c).length > 0;
+    }
+    // Rough road miles from the visitor's hub to the card's closest hub
+    // (0 when one of the card's hubs is the visitor's own).
+    function closestDist(c) {
+      var best = null;
+      cardHubs(c).forEach(function (h) {
+        var d = hubDist(zipHub, h);
+        if (best === null || d < best) best = d;
+      });
+      return best;
     }
     function groupingActive() {
       return !!zipHub && (!sortSel || sortSel.value === 'featured');
     }
-    // Pickup-first DOM order, built on the base (Featured) order so each
-    // group keeps its existing relative order.
+    // Pickup-first DOM order: every pickup card (any hub) leads, sorted by
+    // closest-hub distance to the visitor's hub ascending (in town first);
+    // shipped cards (no data-pickup) follow. Built on the base (Featured)
+    // order, which breaks distance ties and orders the shipped group, so
+    // the result is stable and deterministic.
     function orderForZip() {
-      var picks = baseOrder.filter(function (c) { return isPickup(c); });
-      var rest = baseOrder.filter(function (c) { return !isPickup(c); });
-      picks.concat(rest).forEach(function (c) { grid.appendChild(c); });
+      var decorated = baseOrder.map(function (c, i) {
+        var pick = isPickup(c);
+        return { c: c, i: i, pick: pick, d: pick ? closestDist(c) : 0 };
+      });
+      decorated.sort(function (a, b) {
+        if (a.pick !== b.pick) return a.pick ? -1 : 1;
+        if (a.pick && a.d !== b.d) return a.d - b.d;
+        return a.i - b.i;
+      });
+      decorated.forEach(function (x) { grid.appendChild(x.c); });
     }
     var pickHead = document.createElement('div');
     pickHead.className = 'stream-head hidden';
@@ -146,6 +170,12 @@
         h.classList.add('hidden');
       });
       if (!groupingActive()) return;
+      // Headings follow the same split as orderForZip: pickup = any
+      // data-pickup, shipped = none. firstShip can only be set when a
+      // shipped card is actually visible, and the SHIPPED heading also
+      // requires a pickup card in the matching set, so a pickup-only view
+      // (e.g. the Locals category) never shows a SHIPPED TO YOU heading,
+      // and a shipped-only view never shows either heading.
       var firstPick = null, firstShip = null;
       visible.forEach(function (c) {
         if (isPickup(c)) { if (!firstPick) firstPick = c; }
@@ -427,6 +457,36 @@
     var moreBtn = document.getElementById('feed-more');
     var canObserve = 'IntersectionObserver' in window;
 
+    // Post-paint fill check (bug fix, Dec 6, 2026): the observer below is
+    // the obvious reveal trigger, but IntersectionObserver only reports
+    // intersection *transitions* between sampled frames. A fast scroll or
+    // jump (End key, scrollbar drag) can carry the sentinel from below
+    // the rootMargin band to above the viewport between two samples -
+    // both sampled states read "not intersecting", so no callback ever
+    // fires - and a paint that leaves the sentinel still inside the band
+    // produces no new transition either. With the observer as the only
+    // trigger the stream stalled mid-list (observed live: stuck at 30 of
+    // 39, end card unreachable). So proximity is ALSO re-tested
+    // geometrically after every paint and on scroll/resize: while more
+    // cards remain and the sentinel sits within 600px of the visible
+    // area (on either side), another batch is revealed. The chain stops
+    // only when the stream is done or the sentinel is genuinely far
+    // away, so progress never depends on a transition event arriving.
+    var fillTimer = null;
+    function sentinelNear() {
+      if (!sentinel) return false;
+      var r = sentinel.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+      return r.top <= vh + 600 && r.bottom >= -600;
+    }
+    function scheduleFill() {
+      if (fillTimer) return;
+      fillTimer = setTimeout(function () {
+        fillTimer = null;
+        if (revealed < matching.length && sentinelNear()) revealMore();
+      }, 60);
+    }
+
     function paint() {
       cards.forEach(function (c) { c.classList.add('hidden'); });
       matching.forEach(function (c, i) {
@@ -445,6 +505,7 @@
       if (moreBtn) moreBtn.classList.toggle('hidden', canObserve || done || matching.length === 0);
       placeHeadings(matching.slice(0, revealed));
       updateStamps();
+      scheduleFill();
     }
 
     function apply() {
@@ -487,6 +548,11 @@
       }, { rootMargin: '600px' });
       io.observe(sentinel);
     }
+    // The geometric fill check also runs on scroll and resize, so a jump
+    // that skips the sentinel's band entirely still fills the stream once
+    // the user is near it, instead of depending on the observer alone.
+    window.addEventListener('scroll', scheduleFill, { passive: true });
+    window.addEventListener('resize', scheduleFill);
     if (moreBtn) moreBtn.addEventListener('click', revealMore);
 
     // End-of-feed shuffle: the 7 real deals keep their anchor order at the
