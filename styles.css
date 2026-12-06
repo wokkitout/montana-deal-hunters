@@ -16,8 +16,7 @@ header.site{background:var(--navy);color:#fff;position:sticky;top:0;z-index:20;b
 .hbar{display:flex;align-items:center;gap:10px;padding:8px 14px;max-width:1120px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#fff;flex:0 0 auto}
 .logo img{width:42px;height:42px;border-radius:50%;background:#fff}
-.logo b{font-size:1.06rem;line-height:1.1;letter-spacing:.2px}
-.logo small{display:block;font-size:.68rem;color:#f5b26b;font-weight:600;letter-spacing:.6px;text-transform:uppercase}
+.logo b{font-size:1.06rem;line-height:1.1;letter-spacing:.2px;white-space:nowrap}
 .hsearch{flex:1 1 auto;display:flex;min-width:0}
 .hsearch input{flex:1 1 auto;min-width:0;border:0;border-radius:8px 0 0 8px;padding:10px 12px;font-size:1rem}
 .hsearch button{border:0;background:var(--orange);color:#fff;font-weight:700;padding:0 16px;border-radius:0 8px 8px 0;cursor:pointer;font-size:.95rem}
@@ -102,6 +101,7 @@ table.prices-t td.num{font-weight:700}
 .best{color:var(--green-d);font-weight:800}
 
 /* Eat entries */
+.codebox{display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25rem;font-weight:700;letter-spacing:3px;color:var(--navy);background:var(--cream);border:2px dashed var(--orange);border-radius:8px;padding:7px 16px;margin:6px 0}
 .eat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin:0 0 12px}
 .eat h3{margin:0 0 4px;color:var(--navy)}
 .eat ul{margin:6px 0;padding-left:18px}
