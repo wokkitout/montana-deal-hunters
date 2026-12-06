@@ -151,6 +151,20 @@
     });
   }
 
+  // Placeholder deal buttons (sample cards awaiting live affiliate links):
+  // href="#" would jump the page back to the top on tap. Make them inert
+  // instead, and say why on the button itself.
+  document.querySelectorAll('a[href="#"]').forEach(function (a) {
+    a.setAttribute('aria-disabled', 'true');
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (!a.dataset.sampleNote) {
+        a.dataset.sampleNote = '1';
+        a.textContent = 'Sample deal - live link coming';
+      }
+    });
+  });
+
   // Email signup pill: front-end only until the list provider is connected
   document.querySelectorAll('form.emailpill').forEach(function (f) {
     f.addEventListener('submit', function (e) {
