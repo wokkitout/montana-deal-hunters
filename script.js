@@ -510,6 +510,8 @@
 
     function apply() {
       var cat = catSel ? catSel.value : 'all';
+      var fySec = document.getElementById('for-you');
+      if (fySec) fySec.style.display = (cat !== 'all') ? 'none' : '';
       var store = storeSel ? storeSel.value : 'all';
       var q = (searchIn ? searchIn.value : '').trim().toLowerCase();
       var words = q ? q.split(/\s+/) : [];
