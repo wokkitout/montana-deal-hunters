@@ -3,6 +3,22 @@
   var grid = document.getElementById('feed');
   if (grid) {
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
+
+    // Ohm's standing rule: real affiliate deals show before sample deals,
+    // in the full feed and inside every category. A card counts as affiliate
+    // when its buy button carries a real tracked link instead of "#".
+    // Stable sort keeps the existing order inside each group, and because
+    // filtering preserves DOM order, affiliate items lead every category view.
+    function isAffiliate(c) {
+      var a = c.querySelector('a.btn');
+      var href = a ? (a.getAttribute('href') || '') : '';
+      return href !== '' && href.charAt(0) !== '#';
+    }
+    var baseOrder = cards.slice().sort(function (a, b) {
+      return (isAffiliate(b) ? 1 : 0) - (isAffiliate(a) ? 1 : 0);
+    });
+    baseOrder.forEach(function (c) { grid.appendChild(c); });
+    cards = baseOrder;
     var catSel = document.getElementById('f-cat');
     var storeSel = document.getElementById('f-store');
     var sortSel = document.getElementById('f-sort');
@@ -99,6 +115,7 @@
     function sortCards() {
       var mode = sortSel ? sortSel.value : 'featured';
       var sorted = cards.slice();
+      if (mode === 'featured') sorted = baseOrder.slice();
       if (mode === 'low') sorted.sort(function (a, b) { return (+a.dataset.price) - (+b.dataset.price); });
       if (mode === 'high') sorted.sort(function (a, b) { return (+b.dataset.price) - (+a.dataset.price); });
       if (mode === 'save') sorted.sort(function (a, b) { return (+b.dataset.save) - (+a.dataset.save); });
