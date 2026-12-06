@@ -28,6 +28,48 @@
       }
     }
 
+    // Search has to speak shopper, not catalog: "shoes" must find the boots,
+    // "tires" must find the tire chains. Synonym groups + light stemming.
+    var SYN = [
+      ['shoe', 'boot', 'footwear', 'sneaker'],
+      ['tire', 'tyre'],
+      ['coat', 'jacket', 'parka']
+    ];
+    function stem(w) {
+      if (w.length > 3 && w.charAt(w.length - 1) === 's' && w.slice(-2) !== 'ss') return w.slice(0, -1);
+      return w;
+    }
+    function termsFor(w) {
+      var s = stem(w);
+      var out = [s];
+      for (var i = 0; i < SYN.length; i++) {
+        if (SYN[i].indexOf(s) !== -1) {
+          for (var k = 0; k < SYN[i].length; k++) if (out.indexOf(SYN[i][k]) === -1) out.push(SYN[i][k]);
+        }
+      }
+      return out;
+    }
+    // Haystack is the card's own words only. Stuffing category words in made
+    // "shoes" match tool sets, which reads just as broken as no results.
+    cards.forEach(function (c) {
+      c._hay = ((c.dataset.title || '') + ' ' + (c.dataset.store || '') + ' ' + c.textContent).toLowerCase();
+    });
+
+    // Empty state: a silent dead end costs trust, so say what happened and offer a way back
+    var noRes = document.createElement('div');
+    noRes.className = 'noresults hidden';
+    noRes.innerHTML = '<p class="nr-title">No deals matched that search.</p>' +
+      '<p class="nr-sub"></p>' +
+      '<button type="button" class="nr-btn">Show all deals</button>';
+    grid.parentNode.insertBefore(noRes, grid.nextSibling);
+    noRes.querySelector('.nr-btn').addEventListener('click', function () {
+      if (searchIn) searchIn.value = '';
+      if (hSearch) hSearch.value = '';
+      if (catSel) catSel.value = 'all';
+      if (storeSel) storeSel.value = 'all';
+      apply();
+    });
+
     function apply() {
       var cat = catSel ? catSel.value : 'all';
       var store = storeSel ? storeSel.value : 'all';
@@ -35,8 +77,10 @@
       var words = q ? q.split(/\s+/) : [];
       var shown = 0;
       cards.forEach(function (c) {
-        var hay = ((c.dataset.title || '') + ' ' + (c.dataset.store || '') + ' ' + c.textContent).toLowerCase();
-        var qok = words.every(function (w) { return hay.indexOf(w) !== -1; });
+        var qok = words.every(function (w) {
+          var ts = termsFor(w);
+          return ts.some(function (t) { return c._hay.indexOf(t) !== -1; });
+        });
         var ok = (cat === 'all' || c.dataset.cat === cat) &&
                  (store === 'all' || c.dataset.store === store) &&
                  qok;
@@ -44,6 +88,12 @@
         if (ok) shown++;
       });
       if (countEl) countEl.textContent = shown + ' deal' + (shown === 1 ? '' : 's');
+      noRes.classList.toggle('hidden', shown !== 0);
+      if (shown === 0) {
+        noRes.querySelector('.nr-sub').textContent = q
+          ? 'Nothing for "' + q + '" right now. New deals land daily, or browse everything we have:'
+          : 'Try clearing the category or store filter, or browse everything we have:';
+      }
     }
 
     function sortCards() {
