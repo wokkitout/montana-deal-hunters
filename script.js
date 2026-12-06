@@ -26,6 +26,24 @@
     var hSearch = document.getElementById('h-search');
     var countEl = document.getElementById('f-count');
 
+    // Price brackets: a second filter that works together with department,
+    // store and search - a card shows only if it passes every active filter.
+    var bracket = 'all';
+    var chipEls = Array.prototype.slice.call(document.querySelectorAll('#f-brackets .chip'));
+    function setBracket(b) {
+      bracket = b;
+      chipEls.forEach(function (ch) { ch.classList.toggle('active', ch.dataset.bracket === b); });
+    }
+    function inBracket(pr) {
+      if (bracket === 'u25') return pr < 25;
+      if (bracket === 'mid') return pr >= 25 && pr <= 100;
+      if (bracket === 'o100') return pr > 100;
+      return true;
+    }
+    chipEls.forEach(function (ch) {
+      ch.addEventListener('click', function () { setBracket(ch.dataset.bracket); apply(); });
+    });
+
     // Support ?q= from the WebSite SearchAction / header search on other pages
     var params = new URLSearchParams(window.location.search);
     var q0 = params.get('q');
@@ -209,6 +227,7 @@
       if (hSearch) hSearch.value = '';
       if (catSel) catSel.value = 'all';
       if (storeSel) storeSel.value = 'all';
+      setBracket('all');
       apply();
     });
 
@@ -225,6 +244,7 @@
         });
         var ok = (cat === 'all' || c.dataset.cat === cat) &&
                  (store === 'all' || c.dataset.store === store) &&
+                 inBracket(+c.dataset.price) &&
                  qok;
         c.classList.toggle('hidden', !ok);
         if (ok) shown++;
@@ -234,7 +254,7 @@
       if (shown === 0) {
         noRes.querySelector('.nr-sub').textContent = q
           ? 'Nothing for "' + q + '" right now. New deals land daily, or browse everything we have:'
-          : 'Try clearing the category or store filter, or browse everything we have:';
+          : 'Try clearing the category, store or price filter, or browse everything we have:';
       }
     }
 

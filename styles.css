@@ -66,7 +66,7 @@ nav.main a:hover,nav.main a[aria-current]{color:#fff;background:rgba(255,255,255
 .prices{display:flex;align-items:baseline;gap:8px}
 .price{font-size:1.35rem;font-weight:800;color:var(--green-d)}
 .was{color:var(--muted);text-decoration:line-through;font-size:.92rem}
-.save{color:var(--orange-d);font-weight:700;font-size:.85rem}
+.save{color:var(--orange-d);font-weight:800;font-size:.85rem}
 .meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:var(--muted)}
 .store{font-weight:700;color:var(--navy)}
 .badge{font-size:.72rem;font-weight:800;padding:3px 8px;border-radius:20px;color:#fff}
@@ -136,6 +136,23 @@ footer.site .fine{font-size:.8rem;color:#93a5bf;max-width:760px}
 
 .fy-feed{padding-top:2px}
 #fy-reset{margin:0 0 8px}
+
+/* UX update Dec 6, 2026: save hero badge, ends pill, price brackets, benefit/sold lines */
+.save-badge{position:absolute;top:8px;left:8px;background:var(--green);color:#fff;font-size:.85rem;font-weight:800;padding:4px 10px;border-radius:7px;letter-spacing:.4px;box-shadow:0 2px 6px rgba(0,0,0,.25);z-index:2}
+.ends-pill{position:absolute;top:8px;right:8px;background:var(--navy);color:#fff;font-size:.72rem;font-weight:800;padding:4px 9px;border-radius:20px;letter-spacing:.3px;z-index:2}
+.benefit{margin:0;font-size:.9rem;color:var(--ink)}
+.sold{font-size:.78rem;font-weight:700;color:var(--green-d)}
+.toolbar .brackets{margin-top:8px}
+.brackets-label{font-size:.85rem;font-weight:700;color:var(--muted)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 14px;font-weight:700;font-size:.88rem;cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--orange)}
+.chip.active{background:var(--green);border-color:var(--green);color:#fff}
+.signup-block .emailpill{border:1px solid var(--line);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.signup-block .email-note{color:var(--muted)}
+.ph-page{position:relative}
+.ph-page .save-badge{font-size:1rem;padding:6px 12px}
+article.page .prices .save{font-size:1.15rem}
+.benefit-page{font-size:1rem;margin:2px 0 10px}
 
 .noresults{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 18px;text-align:center;margin:14px 0}
 .noresults .nr-title{font-weight:700;font-size:1.05rem;margin:0 0 6px;color:var(--navy)}

@@ -73,12 +73,7 @@
   <p class="tag">Montana's discount mall. Real deals from the stores you already shop, checked daily.</p>
   <div class="hero-row">
     <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=61597139195132" rel="noopener">Follow on Facebook</a>
-    <form class="emailpill" id="email-form">
-      <input type="email" required placeholder="Email for the Monday deal roundup" aria-label="Email address">
-      <button type="submit">Sign Up</button>
-    </form>
   </div>
-  <p class="email-note" id="email-note">One email a week. The best Montana deals, the feed price tracker, and nothing else.</p>
 </div></div>
 <div class="disclosure-line"><div class="wrap">We earn a commission when you buy through links on this site, at no extra cost to you. <a href="disclosure.html">Full affiliate disclosure</a></div></div>
 
@@ -122,21 +117,63 @@
     </select>
     <input id="f-search" type="search" placeholder="Filter deals..." aria-label="Filter deals">
     <span class="count" id="f-count"></span>
+  </div>
+  <div class="row brackets" id="f-brackets" role="group" aria-label="Filter by price">
+    <span class="brackets-label">Price</span>
+    <button type="button" class="chip active" data-bracket="all">All prices</button>
+    <button type="button" class="chip" data-bracket="u25">Under $25</button>
+    <button type="button" class="chip" data-bracket="mid">$25–$100</button>
+    <button type="button" class="chip" data-bracket="o100">$100+</button>
   </div></div>
 
   <div class="feed" id="feed">
     <article class="card" data-cat="winter" data-store="eBay" data-price="399" data-save="43" data-title="EcoFlow DELTA 3 Classic portable power station backup power eBay">
-      <div class="ph"><img src="assets/products/ecoflow-delta-3-classic.jpg" alt="EcoFlow DELTA 3 Classic portable power station at eBay" loading="lazy"><span class="cat">Winter &amp; Home Heating</span></div>
+      <div class="ph"><img src="assets/products/ecoflow-delta-3-classic.jpg" alt="EcoFlow DELTA 3 Classic portable power station at eBay" loading="lazy"><span class="save-badge">SAVE 43%</span><span class="ends-pill">Ends Wed Dec 9</span><span class="cat">Winter &amp; Home Heating</span></div>
       <div class="body"><h3>EcoFlow DELTA 3 Classic Power Station, 1024Wh (Certified Refurbished)</h3>
+        <p class="benefit">Keeps the fridge, lights, and CPAP running when the power goes out.</p>
         <div class="prices"><span class="price">$399.00</span><span class="was">$699.00</span><span class="save">Save 43%</span></div>
         <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
         <span class="stamp">Price checked: Dec 6, 2026 · Sale ends Wed, Dec 9, 2026</span>
         <a class="btn btn-orange" href="deals/ecoflow-delta-3-classic.html">See Deal</a></div>
     </article>
 
+    <article class="card" data-cat="essentials" data-store="eBay" data-price="149.99" data-save="81" data-title="Shark Stratos cordless vacuum Clean Sense IQ DuoClean PowerFins UZ815H refurbished eBay">
+      <div class="ph"><img src="assets/products/shark-stratos-cordless-vacuum.jpg" alt="Shark Stratos cordless stick vacuum, UZ815H, at eBay" loading="lazy"><span class="save-badge">SAVE 81%</span><span class="cat">Essentials</span></div>
+      <div class="body"><h3>Shark Stratos Cordless Vacuum, Clean Sense IQ, UZ815H (Certified Refurbished)</h3>
+        <p class="benefit">Pet hair and tracked-in gravel, gone before company comes.</p>
+        <div class="prices"><span class="price">$149.99</span><span class="was">$799.95</span><span class="save">Save 81%</span></div>
+        <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
+        <span class="sold">627 sold</span>
+        <span class="stamp">Price checked: Dec 6, 2026 · No end date stated by seller</span>
+        <a class="btn btn-orange" href="deals/shark-stratos-cordless-vacuum.html">See Deal</a></div>
+    </article>
+
+    <article class="card" data-cat="electronics" data-store="eBay" data-price="132" data-save="63" data-title="Bose QuietComfort noise cancelling headphones certified refurbished eBay">
+      <div class="ph"><img src="assets/products/bose-quietcomfort-headphones.jpg" alt="Bose QuietComfort noise cancelling headphones in black at eBay" loading="lazy"><span class="save-badge">SAVE 63%</span><span class="cat">Electronics</span></div>
+      <div class="body"><h3>Bose QuietComfort Noise Cancelling Headphones (Certified Refurbished)</h3>
+        <p class="benefit">Block out the truck cab, the study hall, or a snoring spouse.</p>
+        <div class="prices"><span class="price">$132.00</span><span class="was">$359.00</span><span class="save">Save 63%</span></div>
+        <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
+        <span class="sold">7,904 sold</span>
+        <span class="stamp">Price checked: Dec 6, 2026 · No end date stated by seller</span>
+        <a class="btn btn-orange" href="deals/bose-quietcomfort-headphones.html">See Deal</a></div>
+    </article>
+
+    <article class="card" data-cat="boots-tools" data-store="eBay" data-price="219.99" data-save="57" data-title="Milwaukee M18 FUEL 16 inch chainsaw bare tool refurbished eBay">
+      <div class="ph"><img src="assets/products/milwaukee-m18-fuel-chainsaw.jpg" alt="Milwaukee M18 FUEL 16 inch chainsaw, bare tool, at eBay" loading="lazy"><span class="save-badge">SAVE 57%</span><span class="cat">Tools</span></div>
+      <div class="body"><h3>Milwaukee M18 FUEL 16 In. Chainsaw, Bare Tool (Certified Refurbished)</h3>
+        <p class="benefit">Firewood season doesn't wait - neither does a downed fence line.</p>
+        <div class="prices"><span class="price">$219.99</span><span class="was">$508.00</span><span class="save">Save 57%</span></div>
+        <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
+        <span class="sold">588 sold</span>
+        <span class="stamp">Price checked: Dec 6, 2026 · No end date stated by seller</span>
+        <a class="btn btn-orange" href="deals/milwaukee-m18-fuel-chainsaw.html">See Deal</a></div>
+    </article>
+
     <article class="card" data-cat="farm" data-store="eBay" data-price="209" data-save="48" data-title="EcoFlow 175W solar panel farm ranch off-grid eBay">
-      <div class="ph"><img src="assets/products/ecoflow-175w-solar-panel.jpg" alt="EcoFlow 175W rigid solar panel at eBay" loading="lazy"><span class="cat">Farm &amp; Ranch</span></div>
+      <div class="ph"><img src="assets/products/ecoflow-175w-solar-panel.jpg" alt="EcoFlow 175W rigid solar panel at eBay" loading="lazy"><span class="save-badge">SAVE 48%</span><span class="ends-pill">Ends Wed Dec 9</span><span class="cat">Farm &amp; Ranch</span></div>
       <div class="body"><h3>EcoFlow 175W Solar Panel, Rigid (New)</h3>
+        <p class="benefit">Free charging for the power station, off the grid or in the yard.</p>
         <div class="prices"><span class="price">$209.00</span><span class="was">$399.00</span><span class="save">Save 48%</span></div>
         <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
         <span class="stamp">Price checked: Dec 6, 2026 · Sale ends Wed, Dec 9, 2026</span>
@@ -144,52 +181,28 @@
     </article>
 
     <article class="card" data-cat="electronics" data-store="eBay" data-price="35.99" data-save="28" data-title="Soundcore P41i Anker noise cancelling earbuds electronics eBay">
-      <div class="ph"><img src="assets/products/soundcore-p41i-earbuds.jpg" alt="Soundcore P41i wireless earbuds with open charging case at eBay" loading="lazy"><span class="cat">Electronics</span></div>
+      <div class="ph"><img src="assets/products/soundcore-p41i-earbuds.jpg" alt="Soundcore P41i wireless earbuds with open charging case at eBay" loading="lazy"><span class="save-badge">SAVE 28%</span><span class="ends-pill">Ends today</span><span class="cat">Electronics</span></div>
       <div class="body"><h3>Soundcore P41i Noise Cancelling Earbuds (Certified Refurbished)</h3>
+        <p class="benefit">Calls and music on the tractor, in the shop, or on the drive to Billings.</p>
         <div class="prices"><span class="price">$35.99</span><span class="was">$49.99</span><span class="save">Save 28%</span></div>
         <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
+        <span class="sold">302 sold</span>
         <span class="stamp">Price checked: Dec 6, 2026 · Sale ends Sun, Dec 6, 2026</span>
         <a class="btn btn-orange" href="deals/soundcore-p41i-earbuds.html">See Deal</a></div>
     </article>
 
     <article class="card" data-cat="essentials" data-store="eBay" data-price="9.79" data-save="30" data-title="Native Thin Mints body wash personal care essentials eBay">
-      <div class="ph"><img src="assets/products/native-thin-mints-body-wash.jpg" alt="Native Girl Scouts Thin Mints body wash bottle at eBay" loading="lazy"><span class="cat">Essentials</span></div>
+      <div class="ph"><img src="assets/products/native-thin-mints-body-wash.jpg" alt="Native Girl Scouts Thin Mints body wash bottle at eBay" loading="lazy"><span class="save-badge">SAVE 30%</span><span class="ends-pill">Ends Mon Dec 7</span><span class="cat">Essentials</span></div>
       <div class="body"><h3>Native Thin Mints Body Wash, 18 fl oz (Limited Edition)</h3>
+        <p class="benefit">A small luxury for the shower after a long shift.</p>
         <div class="prices"><span class="price">$9.79</span><span class="was">$13.99</span><span class="save">Save 30%</span></div>
         <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
         <span class="stamp">Price checked: Dec 6, 2026 · Sale ends Mon, Dec 7, 2026</span>
         <a class="btn btn-orange" href="deals/native-thin-mints-body-wash.html">See Deal</a></div>
     </article>
 
-    <article class="card" data-cat="essentials" data-store="eBay" data-price="149.99" data-save="81" data-title="Shark Stratos cordless vacuum Clean Sense IQ DuoClean PowerFins UZ815H refurbished eBay">
-      <div class="ph"><img src="assets/products/shark-stratos-cordless-vacuum.jpg" alt="Shark Stratos cordless stick vacuum, UZ815H, at eBay" loading="lazy"><span class="cat">Essentials</span></div>
-      <div class="body"><h3>Shark Stratos Cordless Vacuum, Clean Sense IQ, UZ815H (Certified Refurbished)</h3>
-        <div class="prices"><span class="price">$149.99</span><span class="was">$799.95</span><span class="save">Save 81%</span></div>
-        <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
-        <span class="stamp">Price checked: Dec 6, 2026 · No end date stated by seller</span>
-        <a class="btn btn-orange" href="deals/shark-stratos-cordless-vacuum.html">See Deal</a></div>
-    </article>
-
-    <article class="card" data-cat="electronics" data-store="eBay" data-price="132" data-save="63" data-title="Bose QuietComfort noise cancelling headphones certified refurbished eBay">
-      <div class="ph"><img src="assets/products/bose-quietcomfort-headphones.jpg" alt="Bose QuietComfort noise cancelling headphones in black at eBay" loading="lazy"><span class="cat">Electronics</span></div>
-      <div class="body"><h3>Bose QuietComfort Noise Cancelling Headphones (Certified Refurbished)</h3>
-        <div class="prices"><span class="price">$132.00</span><span class="was">$359.00</span><span class="save">Save 63%</span></div>
-        <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
-        <span class="stamp">Price checked: Dec 6, 2026 · No end date stated by seller</span>
-        <a class="btn btn-orange" href="deals/bose-quietcomfort-headphones.html">See Deal</a></div>
-    </article>
-
-    <article class="card" data-cat="boots-tools" data-store="eBay" data-price="219.99" data-save="57" data-title="Milwaukee M18 FUEL 16 inch chainsaw bare tool refurbished eBay">
-      <div class="ph"><img src="assets/products/milwaukee-m18-fuel-chainsaw.jpg" alt="Milwaukee M18 FUEL 16 inch chainsaw, bare tool, at eBay" loading="lazy"><span class="cat">Tools</span></div>
-      <div class="body"><h3>Milwaukee M18 FUEL 16 In. Chainsaw, Bare Tool (Certified Refurbished)</h3>
-        <div class="prices"><span class="price">$219.99</span><span class="was">$508.00</span><span class="save">Save 57%</span></div>
-        <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
-        <span class="stamp">Price checked: Dec 6, 2026 · No end date stated by seller</span>
-        <a class="btn btn-orange" href="deals/milwaukee-m18-fuel-chainsaw.html">See Deal</a></div>
-    </article>
-
     <article class="card" data-cat="boots-tools" data-store="Home Depot" data-price="99" data-save="50" data-title="Husky 268-piece mechanics tool set Home Depot">
-      <div class="ph"><img src="assets/products/husky-tool-set.jpg" alt="Husky 268-piece mechanics tool set at Home Depot" loading="lazy"><span class="cat">Tools</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/husky-tool-set.jpg" alt="Husky 268-piece mechanics tool set at Home Depot" loading="lazy"><span class="save-badge">SAVE 50%</span><span class="cat">Tools</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Husky 268-Piece Mechanics Tool Set</h3>
         <div class="prices"><span class="price">$99.00</span><span class="was">$199.00</span><span class="save">Save 50%</span></div>
         <div class="meta"><span class="store">Home Depot</span><span class="badge strong">Strong deal</span></div>
@@ -198,7 +211,7 @@
     </article>
 
     <article class="card" data-cat="trucks-auto" data-store="Amazon" data-price="42.99" data-save="39" data-title="Ford F-150 all-weather floor mats truck accessories Montana Amazon">
-      <div class="ph"><img src="assets/products/f150-floor-mats.jpg" alt="All-weather floor mats for a Ford F-150 crew cab, truck accessories deal in Montana at Amazon" loading="lazy"><span class="cat">Trucks &amp; Auto</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/f150-floor-mats.jpg" alt="All-weather floor mats for a Ford F-150 crew cab, truck accessories deal in Montana at Amazon" loading="lazy"><span class="save-badge">SAVE 39%</span><span class="cat">Trucks &amp; Auto</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>All-Weather Floor Mats, Ford F-150 Crew Cab</h3>
         <div class="prices"><span class="price">$42.99</span><span class="was">$69.99</span><span class="save">Save 39%</span></div>
         <div class="meta"><span class="store">Amazon</span><span class="badge strong">Strong deal</span></div>
@@ -207,7 +220,7 @@
     </article>
 
     <article class="card" data-cat="trucks-auto" data-store="Walmart" data-price="27.97" data-save="22" data-title="Mobil 1 full synthetic motor oil 5 quart Walmart Billings">
-      <div class="ph"><img src="assets/products/mobil-1-oil.jpg" alt="Mobil 1 full synthetic 5W-30 motor oil, 5 quart jug, at Walmart" loading="lazy"><span class="cat">Trucks &amp; Auto</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/mobil-1-oil.jpg" alt="Mobil 1 full synthetic 5W-30 motor oil, 5 quart jug, at Walmart" loading="lazy"><span class="save-badge">SAVE 22%</span><span class="cat">Trucks &amp; Auto</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Mobil 1 Full Synthetic 5W-30, 5 Quart</h3>
         <div class="prices"><span class="price">$27.97</span><span class="was">$35.97</span><span class="save">Save 22%</span></div>
         <div class="meta"><span class="store">Walmart</span><span class="badge good">Good deal</span></div>
@@ -216,7 +229,7 @@
     </article>
 
     <article class="card" data-cat="boots-tools" data-store="Boot Barn" data-price="119.99" data-save="29" data-title="Carhartt insulated work boots Montana Boot Barn">
-      <div class="ph"><img src="assets/products/carhartt-work-boots.jpg" alt="Carhartt insulated composite-toe work boots at Boot Barn" loading="lazy"><span class="cat">Work Boots</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/carhartt-work-boots.jpg" alt="Carhartt insulated composite-toe work boots at Boot Barn" loading="lazy"><span class="save-badge">SAVE 29%</span><span class="cat">Work Boots</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Carhartt Insulated Composite-Toe Work Boots</h3>
         <div class="prices"><span class="price">$119.99</span><span class="was">$169.99</span><span class="save">Save 29%</span></div>
         <div class="meta"><span class="store">Boot Barn</span><span class="badge strong">Strong deal</span></div>
@@ -225,7 +238,7 @@
     </article>
 
     <article class="card" data-cat="essentials" data-store="Target" data-price="19.94" data-save="20" data-title="Tide laundry detergent Montana grocery deals Target">
-      <div class="ph"><img src="assets/products/tide-detergent.jpg" alt="Tide liquid laundry detergent, 154 oz, at Target" loading="lazy"><span class="cat">Essentials</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/tide-detergent.jpg" alt="Tide liquid laundry detergent, 154 oz, at Target" loading="lazy"><span class="save-badge">SAVE 20%</span><span class="cat">Essentials</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Tide Liquid Laundry Detergent, 154 oz</h3>
         <div class="prices"><span class="price">$19.94</span><span class="was">$24.94</span><span class="save">Save 20%</span></div>
         <div class="meta"><span class="store">Target</span><span class="badge good">Good deal</span></div>
@@ -234,7 +247,7 @@
     </article>
 
     <article class="card" data-cat="kids" data-store="Kohl's" data-price="29.99" data-save="50" data-title="Kids winter coat Montana Kohls">
-      <div class="ph"><img src="assets/products/kids-winter-coat.jpg" alt="Kids' heavyweight winter coat at Kohl's" loading="lazy"><span class="cat">Kids &amp; Family</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/kids-winter-coat.jpg" alt="Kids' heavyweight winter coat at Kohl's" loading="lazy"><span class="save-badge">SAVE 50%</span><span class="cat">Kids &amp; Family</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Kids' Heavyweight Winter Coat</h3>
         <div class="prices"><span class="price">$29.99</span><span class="was">$60.00</span><span class="save">Save 50%</span></div>
         <div class="meta"><span class="store">Kohl's</span><span class="badge strong">Strong deal</span></div>
@@ -243,7 +256,7 @@
     </article>
 
     <article class="card" data-cat="hunting" data-store="Bass Pro/Cabela's" data-price="149.99" data-save="35" data-title="Vortex binoculars 10x42 hunting deals Montana Bass Pro Cabelas">
-      <div class="ph"><img src="assets/products/vortex-binoculars.jpg" alt="Vortex Diamondback HD 10x42 binoculars at Bass Pro/Cabela's" loading="lazy"><span class="cat">Hunting</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/vortex-binoculars.jpg" alt="Vortex Diamondback HD 10x42 binoculars at Bass Pro/Cabela's" loading="lazy"><span class="save-badge">SAVE 35%</span><span class="cat">Hunting</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Vortex Diamondback HD 10x42 Binoculars</h3>
         <div class="prices"><span class="price">$149.99</span><span class="was">$229.99</span><span class="save">Save 35%</span></div>
         <div class="meta"><span class="store">Bass Pro/Cabela's</span><span class="badge strong">Strong deal</span></div>
@@ -252,7 +265,7 @@
     </article>
 
     <article class="card" data-cat="winter" data-store="Home Depot" data-price="149" data-save="25" data-title="Milwaukee heated jacket Montana winter Home Depot">
-      <div class="ph"><img src="assets/products/milwaukee-heated-jacket.jpg" alt="Milwaukee M12 heated jacket kit at Home Depot" loading="lazy"><span class="cat">Winter</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/milwaukee-heated-jacket.jpg" alt="Milwaukee M12 heated jacket kit at Home Depot" loading="lazy"><span class="save-badge">SAVE 25%</span><span class="cat">Winter</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Milwaukee M12 Heated Jacket Kit</h3>
         <div class="prices"><span class="price">$149.00</span><span class="was">$199.00</span><span class="save">Save 25%</span></div>
         <div class="meta"><span class="store">Home Depot</span><span class="badge good">Good deal</span></div>
@@ -261,7 +274,7 @@
     </article>
 
     <article class="card" data-cat="winter" data-store="Tractor Supply" data-price="79.99" data-save="27" data-title="Mr Heater Buddy propane heater Tractor Supply Montana">
-      <div class="ph"><img src="assets/products/mr-heater-buddy.jpg" alt="Mr. Heater Portable Buddy propane heater at Tractor Supply" loading="lazy"><span class="cat">Winter &amp; Heating</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/mr-heater-buddy.jpg" alt="Mr. Heater Portable Buddy propane heater at Tractor Supply" loading="lazy"><span class="save-badge">SAVE 27%</span><span class="cat">Winter &amp; Heating</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Mr. Heater Portable Buddy Propane Heater</h3>
         <div class="prices"><span class="price">$79.99</span><span class="was">$109.99</span><span class="save">Save 27%</span></div>
         <div class="meta"><span class="store">Tractor Supply</span><span class="badge good">Good deal</span></div>
@@ -270,7 +283,7 @@
     </article>
 
     <article class="card" data-cat="farm" data-store="Tractor Supply" data-price="19.99" data-save="20" data-title="Horse feed 50 lb Montana feed prices Tractor Supply">
-      <div class="ph"><img src="assets/products/horse-feed.jpg" alt="Producer's Pride 12% horse feed, 50 lb bag, at Tractor Supply" loading="lazy"><span class="cat">Farm &amp; Feed</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/horse-feed.jpg" alt="Producer's Pride 12% horse feed, 50 lb bag, at Tractor Supply" loading="lazy"><span class="save-badge">SAVE 20%</span><span class="cat">Farm &amp; Feed</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Producer's Pride 12% Horse Feed, 50 lb</h3>
         <div class="prices"><span class="price">$19.99</span><span class="was">$24.99</span><span class="save">Save 20%</span></div>
         <div class="meta"><span class="store">Tractor Supply</span><span class="badge good">Good deal</span></div>
@@ -279,7 +292,7 @@
     </article>
 
     <article class="card" data-cat="farm" data-store="Tractor Supply" data-price="27.99" data-save="20" data-title="Cattle mineral 50 lb Montana ranch supplies Tractor Supply">
-      <div class="ph"><img src="assets/products/cattle-mineral.jpg" alt="All-stock cattle mineral, 50 lb bag, at Tractor Supply" loading="lazy"><span class="cat">Farm &amp; Feed</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/cattle-mineral.jpg" alt="All-stock cattle mineral, 50 lb bag, at Tractor Supply" loading="lazy"><span class="save-badge">SAVE 20%</span><span class="cat">Farm &amp; Feed</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>All-Stock Cattle Mineral, 50 lb</h3>
         <div class="prices"><span class="price">$27.99</span><span class="was">$34.99</span><span class="save">Save 20%</span></div>
         <div class="meta"><span class="store">Tractor Supply</span><span class="badge good">Good deal</span></div>
@@ -288,7 +301,7 @@
     </article>
 
     <article class="card" data-cat="farm" data-store="Chewy" data-price="48.99" data-save="17" data-title="Dog food 55 lb Chewy Montana ranch dogs">
-      <div class="ph"><img src="assets/products/dog-food.jpg" alt="Dry dog food, 55 lb bag, at Chewy" loading="lazy"><span class="cat">Farm &amp; Pets</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/dog-food.jpg" alt="Dry dog food, 55 lb bag, at Chewy" loading="lazy"><span class="save-badge">SAVE 17%</span><span class="cat">Farm &amp; Pets</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Dry Dog Food, 55 lb Bag (Autoship Price)</h3>
         <div class="prices"><span class="price">$48.99</span><span class="was">$58.99</span><span class="save">Save 17%</span></div>
         <div class="meta"><span class="store">Chewy</span><span class="badge good">Good deal</span></div>
@@ -297,7 +310,7 @@
     </article>
 
     <article class="card" data-cat="electronics" data-store="Best Buy" data-price="199.99" data-save="33" data-title="Samsung Galaxy smartphone Best Buy Billings Montana">
-      <div class="ph"><img src="assets/products/samsung-galaxy.jpg" alt="Samsung Galaxy A-series 5G smartphone at Best Buy" loading="lazy"><span class="cat">Electronics</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/samsung-galaxy.jpg" alt="Samsung Galaxy A-series 5G smartphone at Best Buy" loading="lazy"><span class="save-badge">SAVE 33%</span><span class="cat">Electronics</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Samsung Galaxy A-Series 5G Smartphone</h3>
         <div class="prices"><span class="price">$199.99</span><span class="was">$299.99</span><span class="save">Save 33%</span></div>
         <div class="meta"><span class="store">Best Buy</span><span class="badge strong">Strong deal</span></div>
@@ -306,7 +319,7 @@
     </article>
 
     <article class="card" data-cat="trucker" data-store="Amazon" data-price="99.99" data-save="33" data-title="Trucker Bluetooth headset deals for Montana drivers Amazon">
-      <div class="ph"><img src="assets/products/trucker-headset.jpg" alt="Noise-canceling Bluetooth trucker headset at Amazon" loading="lazy"><span class="cat">Trucker Gear</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/trucker-headset.jpg" alt="Noise-canceling Bluetooth trucker headset at Amazon" loading="lazy"><span class="save-badge">SAVE 33%</span><span class="cat">Trucker Gear</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Noise-Canceling Bluetooth Trucker Headset</h3>
         <div class="prices"><span class="price">$99.99</span><span class="was">$149.99</span><span class="save">Save 33%</span></div>
         <div class="meta"><span class="store">Amazon</span><span class="badge strong">Strong deal</span></div>
@@ -315,7 +328,7 @@
     </article>
 
     <article class="card" data-cat="trucker" data-store="Amazon" data-price="189.99" data-save="27" data-title="12 volt portable fridge cooler truck cab Amazon">
-      <div class="ph"><img src="assets/products/cab-fridge.jpg" alt="12V portable fridge freezer, 23 quart, for a truck cab, at Amazon" loading="lazy"><span class="cat">Trucker Gear</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/cab-fridge.jpg" alt="12V portable fridge freezer, 23 quart, for a truck cab, at Amazon" loading="lazy"><span class="save-badge">SAVE 27%</span><span class="cat">Trucker Gear</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>12V Portable Fridge/Freezer for the Cab, 23 Quart</h3>
         <div class="prices"><span class="price">$189.99</span><span class="was">$259.99</span><span class="save">Save 27%</span></div>
         <div class="meta"><span class="store">Amazon</span><span class="badge good">Good deal</span></div>
@@ -324,7 +337,7 @@
     </article>
 
     <article class="card" data-cat="trucks-auto" data-store="Lowe's" data-price="59.99" data-save="33" data-title="Tire chains set Montana winter driving Lowes">
-      <div class="ph"><img src="assets/products/tire-chains.jpg" alt="Heavy-duty tire chains, pickup and SUV set, at Lowe's" loading="lazy"><span class="cat">Trucks &amp; Auto</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/tire-chains.jpg" alt="Heavy-duty tire chains, pickup and SUV set, at Lowe's" loading="lazy"><span class="save-badge">SAVE 33%</span><span class="cat">Trucks &amp; Auto</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Heavy-Duty Tire Chains, Pickup/SUV Set</h3>
         <div class="prices"><span class="price">$59.99</span><span class="was">$89.99</span><span class="save">Save 33%</span></div>
         <div class="meta"><span class="store">Lowe's</span><span class="badge good">Good deal</span></div>
@@ -333,7 +346,7 @@
     </article>
 
     <article class="card" data-cat="trucks-auto" data-store="Amazon" data-price="39.99" data-save="50" data-title="LED light bar 20 inch truck accessories Montana Amazon">
-      <div class="ph"><img src="assets/products/led-light-bar.jpg" alt="20-inch LED light bar, spot and flood combo, at Amazon" loading="lazy"><span class="cat">Trucks &amp; Auto</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/led-light-bar.jpg" alt="20-inch LED light bar, spot and flood combo, at Amazon" loading="lazy"><span class="save-badge">SAVE 50%</span><span class="cat">Trucks &amp; Auto</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>20-Inch LED Light Bar, Spot/Flood Combo</h3>
         <div class="prices"><span class="price">$39.99</span><span class="was">$79.99</span><span class="save">Save 50%</span></div>
         <div class="meta"><span class="store">Amazon</span><span class="badge strong">Strong deal</span></div>
@@ -342,7 +355,7 @@
     </article>
 
     <article class="card" data-cat="boots-tools" data-store="Lowe's" data-price="99" data-save="38" data-title="DeWalt cordless impact driver kit Lowes Montana">
-      <div class="ph"><img src="assets/products/dewalt-impact-driver.jpg" alt="DeWalt 20V MAX impact driver kit at Lowe's" loading="lazy"><span class="cat">Tools</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/dewalt-impact-driver.jpg" alt="DeWalt 20V MAX impact driver kit at Lowe's" loading="lazy"><span class="save-badge">SAVE 38%</span><span class="cat">Tools</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>DeWalt 20V MAX Impact Driver Kit</h3>
         <div class="prices"><span class="price">$99.00</span><span class="was">$159.00</span><span class="save">Save 38%</span></div>
         <div class="meta"><span class="store">Lowe's</span><span class="badge strong">Strong deal</span></div>
@@ -351,7 +364,7 @@
     </article>
 
     <article class="card" data-cat="boots-tools" data-store="Walmart" data-price="14.98" data-save="40" data-title="Mechanic work gloves 12 pack Walmart Montana">
-      <div class="ph"><img src="assets/products/work-gloves.jpg" alt="Mechanic work gloves, 12 pairs, at Walmart" loading="lazy"><span class="cat">Workwear</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/work-gloves.jpg" alt="Mechanic work gloves, 12 pairs, at Walmart" loading="lazy"><span class="save-badge">SAVE 40%</span><span class="cat">Workwear</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Mechanic Work Gloves, 12 Pairs</h3>
         <div class="prices"><span class="price">$14.98</span><span class="was">$24.98</span><span class="save">Save 40%</span></div>
         <div class="meta"><span class="store">Walmart</span><span class="badge good">Good deal</span></div>
@@ -360,7 +373,7 @@
     </article>
 
     <article class="card" data-cat="essentials" data-store="Walmart" data-price="22.98" data-save="23" data-title="Bath tissue bulk 45 rolls Walmart clearance Billings MT">
-      <div class="ph"><img src="assets/products/bath-tissue.jpg" alt="Bath tissue, 45 mega rolls bulk pack, at Walmart" loading="lazy"><span class="cat">Essentials</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/bath-tissue.jpg" alt="Bath tissue, 45 mega rolls bulk pack, at Walmart" loading="lazy"><span class="save-badge">SAVE 23%</span><span class="cat">Essentials</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Bath Tissue, 45 Mega Rolls (Bulk Pack)</h3>
         <div class="prices"><span class="price">$22.98</span><span class="was">$29.98</span><span class="save">Save 23%</span></div>
         <div class="meta"><span class="store">Walmart</span><span class="badge good">Good deal</span></div>
@@ -369,7 +382,7 @@
     </article>
 
     <article class="card" data-cat="kids" data-store="Target" data-price="27.99" data-save="22" data-title="Diapers big box Target Montana grocery deals">
-      <div class="ph"><img src="assets/products/diapers.jpg" alt="Diapers big box, size 4, at Target" loading="lazy"><span class="cat">Kids &amp; Family</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/diapers.jpg" alt="Diapers big box, size 4, at Target" loading="lazy"><span class="save-badge">SAVE 22%</span><span class="cat">Kids &amp; Family</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Diapers Big Box, Size 4 (with Target Circle)</h3>
         <div class="prices"><span class="price">$27.99</span><span class="was">$35.99</span><span class="save">Save 22%</span></div>
         <div class="meta"><span class="store">Target</span><span class="badge good">Good deal</span></div>
@@ -378,7 +391,7 @@
     </article>
 
     <article class="card" data-cat="hunting" data-store="Bass Pro/Cabela's" data-price="89.99" data-save="36" data-title="Insulated hunting boots Montana Bass Pro Cabelas deals">
-      <div class="ph"><img src="assets/products/hunting-boots.jpg" alt="Insulated hunting boots, 800-gram, at Bass Pro/Cabela's" loading="lazy"><span class="cat">Hunting</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/hunting-boots.jpg" alt="Insulated hunting boots, 800-gram, at Bass Pro/Cabela's" loading="lazy"><span class="save-badge">SAVE 36%</span><span class="cat">Hunting</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Insulated Hunting Boots, 800-Gram</h3>
         <div class="prices"><span class="price">$89.99</span><span class="was">$139.99</span><span class="save">Save 36%</span></div>
         <div class="meta"><span class="store">Bass Pro/Cabela's</span><span class="badge strong">Strong deal</span></div>
@@ -387,7 +400,7 @@
     </article>
 
     <article class="card" data-cat="hunting" data-store="Walmart" data-price="12.97" data-save="35" data-title="Hand warmers 40 pack Walmart Montana hunting winter">
-      <div class="ph"><img src="assets/products/hand-warmers.jpg" alt="Disposable hand warmers, 40 pairs, at Walmart" loading="lazy"><span class="cat">Hunting</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/hand-warmers.jpg" alt="Disposable hand warmers, 40 pairs, at Walmart" loading="lazy"><span class="save-badge">SAVE 35%</span><span class="cat">Hunting</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Disposable Hand Warmers, 40 Pairs</h3>
         <div class="prices"><span class="price">$12.97</span><span class="was">$19.97</span><span class="save">Save 35%</span></div>
         <div class="meta"><span class="store">Walmart</span><span class="badge good">Good deal</span></div>
@@ -396,7 +409,7 @@
     </article>
 
     <article class="card" data-cat="electronics" data-store="Best Buy" data-price="59.99" data-save="40" data-title="Portable jump starter power bank Best Buy Montana">
-      <div class="ph"><img src="assets/products/jump-starter.jpg" alt="Portable jump starter and power bank, 1500A, at Best Buy" loading="lazy"><span class="cat">Electronics</span><span class="sample">SAMPLE</span></div>
+      <div class="ph"><img src="assets/products/jump-starter.jpg" alt="Portable jump starter and power bank, 1500A, at Best Buy" loading="lazy"><span class="save-badge">SAVE 40%</span><span class="cat">Electronics</span><span class="sample">SAMPLE</span></div>
       <div class="body"><h3>Portable Jump Starter &amp; Power Bank, 1500A</h3>
         <div class="prices"><span class="price">$59.99</span><span class="was">$99.99</span><span class="save">Save 40%</span></div>
         <div class="meta"><span class="store">Best Buy</span><span class="badge strong">Strong deal</span></div>
@@ -404,6 +417,20 @@
         <a class="btn btn-orange" href="#" rel="sponsored noopener">See Deal</a></div>
     </article>
   </div>
+
+  <section class="block signup-block" id="deal-roundup">
+    <h2>Get the Monday Deal Roundup</h2>
+    <p class="sub">The week's best Montana deals in your inbox every Monday morning.</p>
+    <form class="emailpill" id="email-form">
+      <input type="email" required placeholder="Email for the Monday deal roundup" aria-label="Email address">
+      <button type="submit">Sign Up</button>
+    </form>
+    <p class="email-note" id="email-note">One email a week. The best Montana deals, the feed price tracker, and nothing else.</p>
+  </section>
+
+  <section class="block more-ways" id="more-ways">
+    <h2>More ways to save</h2>
+    <p class="sub">Departments, stores, coupons and local coverage - everything else in the mall.</p>
 
   <section class="block">
     <h2>Shop by Department</h2>
@@ -518,6 +545,7 @@
   <section class="block">
     <h2>Local Eats</h2>
     <p class="sub">Eating out counts too. See the current <a href="local-eats.html">Billings restaurant deals</a>: Groupon dining credit, happy hours and gift card sales at The Windmill, MacKenzie River Pizza and The Montana Club.</p>
+  </section>
   </section>
 </main>
 
