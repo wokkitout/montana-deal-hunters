@@ -117,9 +117,6 @@
       <option value="high">Price: high to low</option>
     </select>
     <input id="f-search" type="search" placeholder="Filter deals..." aria-label="Filter deals">
-    <label for="f-zip">Your ZIP</label>
-    <input id="f-zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP for pickup deals" aria-label="Your ZIP code for pickup deals">
-    <button type="button" class="zip-clear hidden" id="zip-clear">Clear</button>
     <span class="count" id="f-count"></span>
   </div>
   <div class="row brackets" id="f-brackets" role="group" aria-label="Filter by price">
@@ -129,7 +126,10 @@
     <button type="button" class="chip" data-bracket="mid">$25–$100</button>
     <button type="button" class="chip" data-bracket="o100">$100+</button>
   </div>
-  <div class="row zip-row"><p class="zip-note" id="zip-note">Enter your ZIP to put pickup deals near you first.</p></div></div>
+  <div class="row zip-row"><label for="f-zip">Your ZIP</label>
+    <input id="f-zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="e.g. 59034" aria-label="Your ZIP code for pickup deals">
+    <button type="button" class="zip-clear hidden" id="zip-clear">Clear</button>
+    <p class="zip-note" id="zip-note">Enter your ZIP to put pickup deals near you first.</p></div></div>
 
   <div class="feed" id="feed">
     <article class="card" data-cat="home-power" data-store="eBay" data-price="399" data-save="43" data-title="EcoFlow DELTA 3 Classic portable power station backup power eBay">

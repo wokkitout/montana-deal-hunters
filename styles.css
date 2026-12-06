@@ -181,8 +181,9 @@ article.page .prices .save{font-size:1.15rem}
 .endcard .ec-links{margin:12px 0 0}
 
 /* Locals + ZIP pickup organizer (Dec 6, 2026) */
-.toolbar input#f-zip{width:170px;border:2px dashed var(--orange);background:#fff8ec}
-.zip-row{margin-top:2px}
+.toolbar input#f-zip{width:120px}
+.zip-row{margin-top:2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.zip-row label{font-weight:700;font-size:.9rem;color:var(--navy)}
 .zip-note{font-size:.82rem;color:var(--muted);margin:4px 0 2px}
 .zip-clear{background:none;border:0;color:var(--orange-d);font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:underline;padding:4px 2px}
 .stream-head{font-size:.8rem;font-weight:800;letter-spacing:1.2px;color:var(--navy);text-transform:uppercase;padding:6px 2px 0}
