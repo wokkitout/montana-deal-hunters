@@ -89,6 +89,7 @@
     <label for="f-cat">Department</label>
     <select id="f-cat">
       <option value="all">All departments</option>
+      <option value="locals">Locals</option>
       <option value="home-power">Home &amp; Power</option>
       <option value="tools">Tools &amp; Workwear</option>
       <option value="trucks-auto">Trucks &amp; Auto</option>
@@ -116,6 +117,9 @@
       <option value="high">Price: high to low</option>
     </select>
     <input id="f-search" type="search" placeholder="Filter deals..." aria-label="Filter deals">
+    <label for="f-zip">Your ZIP</label>
+    <input id="f-zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="ZIP for pickup deals" aria-label="Your ZIP code for pickup deals">
+    <button type="button" class="zip-clear hidden" id="zip-clear">Clear</button>
     <span class="count" id="f-count"></span>
   </div>
   <div class="row brackets" id="f-brackets" role="group" aria-label="Filter by price">
@@ -124,7 +128,8 @@
     <button type="button" class="chip" data-bracket="u25">Under $25</button>
     <button type="button" class="chip" data-bracket="mid">$25–$100</button>
     <button type="button" class="chip" data-bracket="o100">$100+</button>
-  </div></div>
+  </div>
+  <div class="row zip-row"><p class="zip-note" id="zip-note">Enter your ZIP to put pickup deals near you first.</p></div></div>
 
   <div class="feed" id="feed">
     <article class="card" data-cat="home-power" data-store="eBay" data-price="399" data-save="43" data-title="EcoFlow DELTA 3 Classic portable power station backup power eBay">
@@ -199,6 +204,78 @@
         <div class="meta"><span class="store">eBay</span><span class="badge strong">Strong deal</span></div>
         <span class="stamp">Price checked: Dec 6, 2026 · Sale ends Mon, Dec 7, 2026</span>
         <a class="btn btn-orange" href="deals/native-thin-mints-body-wash.html">See Deal</a></div>
+    </article>
+
+    <article class="card" data-cat="locals" data-store="Sam's Club" data-price="" data-save="0" data-pickup="billings" data-title="Sam's Club Billings warehouse bulk stock-up pickup locals">
+      <div class="ph ph-mono"><span class="mono">Sam's Club</span><span class="cat">Locals</span></div>
+      <div class="body"><h3>Sam's Club — Billings</h3>
+        <p class="benefit">Bulk stock-ups and warehouse prices, worth the drive when the list is long.</p>
+        <div class="meta"><span class="store">Sam's Club</span><span class="pickup-stamp"></span></div>
+        <span class="stamp">Checked weekly · Local coverage</span>
+        <a class="btn btn-orange" href="billings.html">See local deals</a></div>
+    </article>
+
+    <article class="card" data-cat="locals" data-store="Albertsons" data-price="" data-save="0" data-pickup="billings" data-title="Albertsons Billings grocery flyer weekly ad pickup locals">
+      <div class="ph ph-mono"><span class="mono">Albertsons</span><span class="cat">Locals</span></div>
+      <div class="body"><h3>Albertsons — Billings</h3>
+        <p class="benefit">Weekly grocery flyer deals on the Billings run.</p>
+        <div class="meta"><span class="store">Albertsons</span><span class="pickup-stamp"></span></div>
+        <span class="stamp">Checked weekly · Local coverage</span>
+        <a class="btn btn-orange" href="billings.html#groceries">See local deals</a></div>
+    </article>
+
+    <article class="card" data-cat="locals" data-store="Target" data-price="" data-save="0" data-pickup="billings" data-title="Target Billings Circle offers clearance pickup locals">
+      <div class="ph ph-mono"><span class="mono">Target</span><span class="cat">Locals</span></div>
+      <div class="body"><h3>Target — Billings</h3>
+        <p class="benefit">Target Circle offers and clearance, checked against the flyer.</p>
+        <div class="meta"><span class="store">Target</span><span class="pickup-stamp"></span></div>
+        <span class="stamp">Checked weekly · Local coverage</span>
+        <a class="btn btn-orange" href="billings.html">See local deals</a></div>
+    </article>
+
+    <article class="card" data-cat="locals" data-store="Walmart" data-price="" data-save="0" data-pickup="billings" data-title="Walmart Billings clearance rollback pickup locals">
+      <div class="ph ph-mono"><span class="mono">Walmart</span><span class="cat">Locals</span></div>
+      <div class="body"><h3>Walmart — Billings</h3>
+        <p class="benefit">Clearance and rollback prices at the Billings stores.</p>
+        <div class="meta"><span class="store">Walmart</span><span class="pickup-stamp"></span></div>
+        <span class="stamp">Checked weekly · Local coverage</span>
+        <a class="btn btn-orange" href="billings.html">See local deals</a></div>
+    </article>
+
+    <article class="card" data-cat="locals" data-store="Costco" data-price="" data-save="0" data-pickup="billings" data-title="Costco Billings warehouse bulk stock-up pickup locals">
+      <div class="ph ph-mono"><span class="mono">Costco</span><span class="cat">Locals</span></div>
+      <div class="body"><h3>Costco — Billings</h3>
+        <p class="benefit">Warehouse deals for the big monthly stock-up.</p>
+        <div class="meta"><span class="store">Costco</span><span class="pickup-stamp"></span></div>
+        <span class="stamp">Checked weekly · Local coverage</span>
+        <a class="btn btn-orange" href="billings.html">See local deals</a></div>
+    </article>
+
+    <article class="card" data-cat="locals" data-store="Shipton's Big R" data-price="" data-save="0" data-pickup="hardin billings" data-title="Shipton's Big R Hardin Billings farm ranch workwear flyer locals">
+      <div class="ph ph-mono"><span class="mono">Shipton's</span><span class="cat">Locals</span></div>
+      <div class="body"><h3>Shipton's Big R</h3>
+        <p class="benefit">Farm, ranch, and work gear close to home — Hardin and Billings.</p>
+        <div class="meta"><span class="store">Shipton's Big R</span><span class="pickup-stamp"></span></div>
+        <span class="stamp">Checked weekly · Local coverage</span>
+        <a class="btn btn-orange" href="#storefronts">See local deals</a></div>
+    </article>
+
+    <article class="card" data-cat="locals" data-store="Murdoch's Ranch &amp; Home" data-price="" data-save="0" data-pickup="billings" data-title="Murdoch's Ranch and Home Billings boots workwear ranch locals">
+      <div class="ph ph-mono"><span class="mono">Murdoch's</span><span class="cat">Locals</span></div>
+      <div class="body"><h3>Murdoch's Ranch &amp; Home</h3>
+        <p class="benefit">Boots, workwear, and ranch supplies on the Billings run.</p>
+        <div class="meta"><span class="store">Murdoch's Ranch &amp; Home</span><span class="pickup-stamp"></span></div>
+        <span class="stamp">Checked weekly · Local coverage</span>
+        <a class="btn btn-orange" href="#storefronts">See local deals</a></div>
+    </article>
+
+    <article class="card" data-cat="locals" data-store="Local Restaurants" data-price="" data-save="0" data-pickup="hardin billings" data-title="Local restaurants Hardin Billings dining gift card deals locals eats">
+      <div class="ph ph-mono"><span class="mono">Local Eats</span><span class="cat">Locals</span></div>
+      <div class="body"><h3>Local Restaurants — Hardin &amp; Billings</h3>
+        <p class="benefit">Dining deals and gift-card offers from places you can actually drive to.</p>
+        <div class="meta"><span class="store">Local Restaurants</span><span class="pickup-stamp"></span></div>
+        <span class="stamp">Checked weekly · Local coverage</span>
+        <a class="btn btn-orange" href="local-eats.html">See local deals</a></div>
     </article>
 
     <article class="card" data-cat="tools" data-store="Home Depot" data-price="99" data-save="50" data-title="Husky 268-piece mechanics tool set Home Depot">
@@ -445,15 +522,16 @@
     <h2>Shop by Department</h2>
     <p class="sub">Ranked for Montana: every department in the mall, in the order Montanans shop them.</p>
     <div class="tiles">
-      <a class="tile" href="index.html?cat=home-power"><span class="rank">#1 Department</span><b>Home &amp; Power</b><span>Power stations, solar, heaters and home gear for Montana winters</span></a>
-      <a class="tile" href="index.html?cat=tools"><span class="rank">#2 Department</span><b>Tools &amp; Workwear</b><span>Tools, work boots and workwear Montana crews actually wear</span></a>
-      <a class="tile" href="index.html?cat=trucks-auto"><span class="rank">#3 Department</span><b>Trucks &amp; Auto</b><span>Truck accessories, tires, oil and cab gear for Montana drivers</span></a>
-      <a class="tile" href="index.html?cat=kids"><span class="rank">#4 Department</span><b>Kids &amp; Family</b><span>Coats, shoes, diapers and school gear</span></a>
-      <a class="tile" href="index.html?cat=essentials"><span class="rank">#5 Department</span><b>Grocery &amp; Home Essentials</b><span>Montana grocery deals and household bulk buys</span></a>
-      <a class="tile" href="index.html?cat=pet"><span class="rank">#6 Department</span><b>Pet &amp; Animal</b><span>Dog food and pet supplies, delivered or picked up in town</span></a>
-      <a class="tile" href="farm-ranch.html"><span class="rank">#7 Department</span><b>Farm &amp; Ranch</b><span>Feed, mineral and Montana ranch supplies</span></a>
-      <a class="tile" href="index.html?cat=hunting"><span class="rank">#8 Department</span><b>Hunting, Fishing &amp; Outdoors</b><span>Hunting deals Montana seasons demand</span></a>
-      <a class="tile" href="index.html?cat=electronics"><span class="rank">#9 Department</span><b>Electronics</b><span>Headphones, earbuds, phones and connectivity</span></a>
+      <a class="tile" href="index.html?cat=locals"><span class="rank">#1 Department</span><b>Locals</b><span>Sam's Club, Albertsons, Target, Walmart and Costco in Billings, Shipton's and Murdoch's, and local restaurants - pickup deals near you</span></a>
+      <a class="tile" href="index.html?cat=home-power"><span class="rank">#2 Department</span><b>Home &amp; Power</b><span>Power stations, solar, heaters and home gear for Montana winters</span></a>
+      <a class="tile" href="index.html?cat=tools"><span class="rank">#3 Department</span><b>Tools &amp; Workwear</b><span>Tools, work boots and workwear Montana crews actually wear</span></a>
+      <a class="tile" href="index.html?cat=trucks-auto"><span class="rank">#4 Department</span><b>Trucks &amp; Auto</b><span>Truck accessories, tires, oil and cab gear for Montana drivers</span></a>
+      <a class="tile" href="index.html?cat=kids"><span class="rank">#5 Department</span><b>Kids &amp; Family</b><span>Coats, shoes, diapers and school gear</span></a>
+      <a class="tile" href="index.html?cat=essentials"><span class="rank">#6 Department</span><b>Grocery &amp; Home Essentials</b><span>Montana grocery deals and household bulk buys</span></a>
+      <a class="tile" href="index.html?cat=pet"><span class="rank">#7 Department</span><b>Pet &amp; Animal</b><span>Dog food and pet supplies, delivered or picked up in town</span></a>
+      <a class="tile" href="farm-ranch.html"><span class="rank">#8 Department</span><b>Farm &amp; Ranch</b><span>Feed, mineral and Montana ranch supplies</span></a>
+      <a class="tile" href="index.html?cat=hunting"><span class="rank">#9 Department</span><b>Hunting, Fishing &amp; Outdoors</b><span>Hunting deals Montana seasons demand</span></a>
+      <a class="tile" href="index.html?cat=electronics"><span class="rank">#10 Department</span><b>Electronics</b><span>Headphones, earbuds, phones and connectivity</span></a>
     </div>
   </section>
 

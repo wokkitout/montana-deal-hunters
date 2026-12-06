@@ -44,6 +44,183 @@
       ch.addEventListener('click', function () { setBracket(ch.dataset.bracket); apply(); });
     });
 
+    // ZIP pickup organizer (Dec 6, 2026): a Montana ZIP maps to the nearest
+    // pickup hub; locals cards carry data-pickup hubs. With a valid ZIP and
+    // the Featured sort, pickup cards lead the stream under a "PICKUP NEAR
+    // YOU" heading, shipped cards follow under "SHIPPED TO YOU", and each
+    // locals card shows a rough road-distance stamp. The ZIP is stored only
+    // in this browser (localStorage mdh_zip_v1), never sent anywhere.
+    var ZIP_KEY = 'mdh_zip_v1';
+    var zipIn = document.getElementById('f-zip');
+    var zipNote = document.getElementById('zip-note');
+    var zipClear = document.getElementById('zip-clear');
+    var ZIP_NOTE_OFF = 'Enter your ZIP to put pickup deals near you first.';
+    var ZIP_NOTE_BAD = 'Enter a Montana ZIP (59xxx) to see pickup deals near you.';
+    var zipCode = '';
+    var zipHub = null;
+    var HUB_NAMES = {
+      hardin: 'Hardin', billings: 'Billings', bozeman: 'Bozeman',
+      missoula: 'Missoula', greatfalls: 'Great Falls', helena: 'Helena',
+      butte: 'Butte', kalispell: 'Kalispell'
+    };
+    var ZIP_EXACT = {
+      '59034': 'hardin',
+      '59101': 'billings', '59102': 'billings', '59105': 'billings',
+      '59106': 'billings', '59107': 'billings', '59108': 'billings',
+      '59715': 'bozeman', '59718': 'bozeman', '59701': 'butte',
+      '59801': 'missoula', '59802': 'missoula',
+      '59401': 'greatfalls', '59405': 'greatfalls',
+      '59601': 'helena', '59901': 'kalispell'
+    };
+    var ZIP_PREFIX = {
+      '590': 'hardin', '591': 'billings', '592': 'billings', '593': 'billings',
+      '594': 'greatfalls', '595': 'greatfalls', '596': 'helena',
+      '597': 'bozeman', '598': 'missoula', '599': 'kalispell'
+    };
+    var DIST = {};
+    [
+      ['hardin', 'billings', 45], ['hardin', 'bozeman', 180],
+      ['hardin', 'missoula', 340], ['hardin', 'greatfalls', 210],
+      ['hardin', 'helena', 250], ['hardin', 'butte', 230],
+      ['hardin', 'kalispell', 430], ['billings', 'bozeman', 140],
+      ['billings', 'missoula', 340], ['billings', 'greatfalls', 220],
+      ['billings', 'helena', 230], ['billings', 'butte', 230],
+      ['billings', 'kalispell', 430], ['bozeman', 'missoula', 200],
+      ['bozeman', 'greatfalls', 180], ['bozeman', 'helena', 100],
+      ['bozeman', 'butte', 85], ['bozeman', 'kalispell', 320],
+      ['missoula', 'greatfalls', 160], ['missoula', 'helena', 110],
+      ['missoula', 'butte', 120], ['missoula', 'kalispell', 115],
+      ['greatfalls', 'helena', 90], ['greatfalls', 'butte', 150],
+      ['greatfalls', 'kalispell', 190], ['helena', 'butte', 65],
+      ['helena', 'kalispell', 200], ['butte', 'kalispell', 230]
+    ].forEach(function (p) {
+      DIST[p[0] + '|' + p[1]] = p[2];
+      DIST[p[1] + '|' + p[0]] = p[2];
+    });
+    function hubForZip(z) {
+      return ZIP_EXACT[z] || ZIP_PREFIX[z.slice(0, 3)] || null;
+    }
+    function hubDist(a, b) {
+      if (a === b) return 0;
+      return DIST[a + '|' + b];
+    }
+    function cardHubs(c) {
+      return (c.dataset.pickup || '').split(/\s+/).filter(function (h) { return !!h; });
+    }
+    function isPickup(c) {
+      return !!zipHub && cardHubs(c).indexOf(zipHub) !== -1;
+    }
+    function groupingActive() {
+      return !!zipHub && (!sortSel || sortSel.value === 'featured');
+    }
+    // Pickup-first DOM order, built on the base (Featured) order so each
+    // group keeps its existing relative order.
+    function orderForZip() {
+      var picks = baseOrder.filter(function (c) { return isPickup(c); });
+      var rest = baseOrder.filter(function (c) { return !isPickup(c); });
+      picks.concat(rest).forEach(function (c) { grid.appendChild(c); });
+    }
+    var pickHead = document.createElement('div');
+    pickHead.className = 'stream-head hidden';
+    var shipHead = document.createElement('div');
+    shipHead.className = 'stream-head hidden';
+    function updateStamps() {
+      cards.forEach(function (c) {
+        var el = c.querySelector('.pickup-stamp');
+        if (!el) return;
+        var hubs = cardHubs(c);
+        if (!zipHub || !hubs.length) { el.textContent = ''; return; }
+        var best = hubs[0], bd = hubDist(zipHub, hubs[0]);
+        hubs.forEach(function (h) {
+          var d = hubDist(zipHub, h);
+          if (d < bd) { bd = d; best = h; }
+        });
+        el.textContent = bd === 0
+          ? 'Pickup · ' + HUB_NAMES[best] + ' · in town'
+          : 'Pickup · ' + HUB_NAMES[best] + ' · ~' + bd + ' mi';
+      });
+    }
+    function placeHeadings(visible) {
+      [pickHead, shipHead].forEach(function (h) {
+        if (h.parentNode) h.parentNode.removeChild(h);
+        h.classList.add('hidden');
+      });
+      if (!groupingActive()) return;
+      var firstPick = null, firstShip = null;
+      visible.forEach(function (c) {
+        if (isPickup(c)) { if (!firstPick) firstPick = c; }
+        else if (!firstShip) firstShip = c;
+      });
+      var anyPick = matching.some(function (c) { return isPickup(c); });
+      if (firstPick) {
+        pickHead.textContent = 'PICKUP NEAR YOU — ' + zipCode;
+        grid.insertBefore(pickHead, firstPick);
+        pickHead.classList.remove('hidden');
+      }
+      if (firstShip && anyPick) {
+        shipHead.textContent = 'SHIPPED TO YOU';
+        grid.insertBefore(shipHead, firstShip);
+        shipHead.classList.remove('hidden');
+      }
+    }
+    function setZip(v, hub, save) {
+      zipCode = hub ? v : '';
+      zipHub = hub;
+      if (save) {
+        try {
+          if (hub) localStorage.setItem(ZIP_KEY, v);
+          else localStorage.removeItem(ZIP_KEY);
+        } catch (e) {}
+      }
+      if (zipNote) {
+        zipNote.textContent = hub
+          ? 'Pickup deals near ' + v + ' (' + HUB_NAMES[hub] + ') first. Distances are rough road miles.'
+          : ZIP_NOTE_OFF;
+      }
+      if (zipClear) zipClear.classList.toggle('hidden', !hub);
+      if (!hub && sortSel && sortSel.value === 'featured') {
+        baseOrder.forEach(function (c) { grid.appendChild(c); });
+      }
+      apply();
+    }
+    if (zipIn) zipIn.addEventListener('input', function () {
+      var v = zipIn.value.replace(/\D/g, '').slice(0, 5);
+      if (zipIn.value !== v) zipIn.value = v;
+      if (v.length === 5) {
+        var hub = hubForZip(v);
+        if (hub) setZip(v, hub, true);
+        else {
+          zipCode = ''; zipHub = null;
+          if (zipNote) zipNote.textContent = ZIP_NOTE_BAD;
+          if (zipClear) zipClear.classList.add('hidden');
+          if (sortSel && sortSel.value === 'featured') {
+            baseOrder.forEach(function (c) { grid.appendChild(c); });
+          }
+          apply();
+        }
+      } else if (zipHub || zipCode) {
+        setZip('', null, true);
+      }
+    });
+    if (zipClear) zipClear.addEventListener('click', function () {
+      if (zipIn) zipIn.value = '';
+      setZip('', null, true);
+    });
+    // Restore a saved ZIP; the initial apply() below picks the state up.
+    try {
+      var savedZip = localStorage.getItem(ZIP_KEY);
+      if (savedZip && /^\d{5}$/.test(savedZip)) {
+        var savedHub = hubForZip(savedZip);
+        if (savedHub) {
+          zipCode = savedZip;
+          zipHub = savedHub;
+          if (zipIn) zipIn.value = savedZip;
+          if (zipNote) zipNote.textContent = 'Pickup deals near ' + savedZip + ' (' + HUB_NAMES[savedHub] + ') first. Distances are rough road miles.';
+          if (zipClear) zipClear.classList.remove('hidden');
+        }
+      }
+    } catch (e) {}
+
     // Support ?q= from the WebSite SearchAction / header search on other pages
     var params = new URLSearchParams(window.location.search);
     var q0 = params.get('q');
@@ -95,6 +272,7 @@
     // No outside search or purchase history is used or available.
     var FY_KEY = 'mdh_fy_v1';
     var CAT_LABELS = {
+      'locals': 'Locals',
       'home-power': 'Home & Power', 'tools': 'Tools & Workwear',
       'trucks-auto': 'Trucks & Auto', 'kids': 'Kids & Family',
       'essentials': 'Grocery & Home Essentials', 'pet': 'Pet & Animal',
@@ -163,7 +341,9 @@
       if (!fyGrid) return;
       var note = document.getElementById('fy-note');
       var learned = Object.keys(prefs.cats).length + Object.keys(prefs.words).length + prefs.prices.length;
-      var picks = cards.slice().sort(function (a, b) { return fyScore(b) - fyScore(a); }).slice(0, 3);
+      // Locals coverage cards are never FY picks - they are places, not deals.
+      var picks = cards.filter(function (c) { return c.dataset.cat !== 'locals'; })
+        .slice().sort(function (a, b) { return fyScore(b) - fyScore(a); }).slice(0, 3);
       fyGrid.innerHTML = '';
       picks.forEach(function (c) {
         var cl = c.cloneNode(true);
@@ -203,7 +383,7 @@
       var a = c.querySelector('a.btn');
       if (a) a.addEventListener('click', function () {
         bumpCat(c.dataset.cat, 5);
-        bumpPrice(c.dataset.price);
+        if (c.dataset.price) bumpPrice(c.dataset.price);
         renderFY();
       });
     });
@@ -263,6 +443,8 @@
       if (endCard) endCard.classList.toggle('hidden', !done);
       if (sentinel) sentinel.classList.toggle('hidden', done || matching.length === 0);
       if (moreBtn) moreBtn.classList.toggle('hidden', canObserve || done || matching.length === 0);
+      placeHeadings(matching.slice(0, revealed));
+      updateStamps();
     }
 
     function apply() {
@@ -271,6 +453,8 @@
       var q = (searchIn ? searchIn.value : '').trim().toLowerCase();
       var words = q ? q.split(/\s+/) : [];
       lastQ = q;
+      // ZIP pickup mode (Featured sort only): pickup cards lead the stream.
+      if (groupingActive()) orderForZip();
       // Match in current DOM order so the batch follows what sort produced.
       var domCards = Array.prototype.slice.call(grid.querySelectorAll('.card'));
       matching = domCards.filter(function (c) {
@@ -278,9 +462,13 @@
           var ts = termsFor(w);
           return ts.some(function (t) { return c._hay.indexOf(t) !== -1; });
         });
+        // Price-less locals cards pass the price brackets only on "All
+        // prices", and match the store filter only on "All stores".
+        var priceless = c.dataset.price === '' || c.dataset.price === undefined;
+        var bok = priceless ? bracket === 'all' : inBracket(+c.dataset.price);
         return (cat === 'all' || c.dataset.cat === cat) &&
-               (store === 'all' || c.dataset.store === store) &&
-               inBracket(+c.dataset.price) &&
+               (store === 'all' || (c.dataset.cat !== 'locals' && c.dataset.store === store)) &&
+               bok &&
                qok;
       });
       revealed = BATCH;
@@ -322,8 +510,24 @@
       var mode = sortSel ? sortSel.value : 'featured';
       var sorted = cards.slice();
       if (mode === 'featured') sorted = baseOrder.slice();
-      if (mode === 'low') sorted.sort(function (a, b) { return (+a.dataset.price) - (+b.dataset.price); });
-      if (mode === 'high') sorted.sort(function (a, b) { return (+b.dataset.price) - (+a.dataset.price); });
+      // Price sorts: price-less cards (locals coverage) always sort after
+      // every priced card, keeping their relative order (sort is stable).
+      if (mode === 'low') sorted.sort(function (a, b) {
+        var pa = a.dataset.price === '' ? null : +a.dataset.price;
+        var pb = b.dataset.price === '' ? null : +b.dataset.price;
+        if (pa === null && pb === null) return 0;
+        if (pa === null) return 1;
+        if (pb === null) return -1;
+        return pa - pb;
+      });
+      if (mode === 'high') sorted.sort(function (a, b) {
+        var pa = a.dataset.price === '' ? null : +a.dataset.price;
+        var pb = b.dataset.price === '' ? null : +b.dataset.price;
+        if (pa === null && pb === null) return 0;
+        if (pa === null) return 1;
+        if (pb === null) return -1;
+        return pb - pa;
+      });
       if (mode === 'save') sorted.sort(function (a, b) { return (+b.dataset.save) - (+a.dataset.save); });
       sorted.forEach(function (c) { grid.appendChild(c); });
     }
