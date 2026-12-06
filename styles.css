@@ -204,3 +204,6 @@ article.page .prices .save{font-size:1.12rem}
 .prod-img{width:100%;height:260px;object-fit:contain;background:#f4f1ea;border-radius:8px;display:block;margin:0 0 10px}
 
 .fine{font-size:.82rem;color:var(--muted);line-height:1.55}
+
+.card .body .btn{margin-top:auto}
+section[id],#feed{scroll-margin-top:272px}
