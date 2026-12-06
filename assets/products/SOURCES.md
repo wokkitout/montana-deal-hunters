@@ -38,3 +38,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | EcoFlow DELTA 3 Classic Power Station (deal page, Dec 6, 2026) | ecoflow-delta-3-classic.jpg | https://zvfupb.it.com/products/ef-ecoflow-portable-power-station-delta-3-classic-1024wh-battery (image: moncontentcache CDN) |
 | EcoFlow 175W Solar Panel (deal page, Dec 6, 2026) | ecoflow-175w-solar-panel.jpg | https://www.kamody.fr/ecoflow-panneau-solaire-rigide-175-w-1ecos175-49882 |
 | Murdoch's Ranch & Home storefront | western-store.jpg | https://www.levinmgt.com/levinproperties/somerset-shopping-center/ (generic western store boot display photo) |
+| Soundcore P41i by Anker Earbuds (deal page, Dec 6, 2026 extra run) | soundcore-p41i-earbuds.jpg | https://www.gizmochina.com/2025/05/29/soundcore-p41i-earbuds-launched/ (image: Gizmochina upload, P41i case and earbuds product shot) |
+| Native Girl Scouts Thin Mints Body Wash (deal page, Dec 6, 2026 extra run) | native-thin-mints-body-wash.jpg | https://hip2save.com/deals/native-girl-scout-cookie-scents/comment-page-1/ (image: Hip2Save upload, Thin Mints bottle in hand at store shelf) |
