@@ -134,6 +134,9 @@ footer.site .fine{font-size:.8rem;color:#93a5bf;max-width:760px}
   .emailpill{flex:1 1 100%;max-width:none}
 }
 
+.fy-feed{padding-top:2px}
+#fy-reset{margin:0 0 8px}
+
 .noresults{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 18px;text-align:center;margin:14px 0}
 .noresults .nr-title{font-weight:700;font-size:1.05rem;margin:0 0 6px;color:var(--navy)}
 .noresults .nr-sub{color:var(--muted);margin:0 0 12px}

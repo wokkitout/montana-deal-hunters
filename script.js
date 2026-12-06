@@ -71,6 +71,132 @@
       c._hay = ((c.dataset.title || '') + ' ' + (c.dataset.store || '') + ' ' + c.textContent).toLowerCase();
     });
 
+    // Featured For You: learns ONLY from browsing on this site (categories
+    // opened, searches typed here, deals clicked, and the prices of those
+    // deals). Stored in this browser's localStorage, never sent anywhere.
+    // No outside search or purchase history is used or available.
+    var FY_KEY = 'mdh_fy_v1';
+    var CAT_LABELS = {
+      'trucks-auto': 'Trucks & Auto', 'essentials': 'Essentials & Grocery',
+      'boots-tools': 'Work Boots, Workwear & Tools', 'kids': 'Kids & Family',
+      'hunting': 'Hunting, Fishing & Outdoors', 'farm': 'Farm, Ranch & Feed',
+      'winter': 'Winter & Home Heating', 'electronics': 'Phones & Electronics',
+      'trucker': 'Trucker Gear'
+    };
+    var prefs = { cats: {}, words: {}, prices: [] };
+    try {
+      var rawPrefs = localStorage.getItem(FY_KEY);
+      if (rawPrefs) {
+        var parsed = JSON.parse(rawPrefs);
+        if (parsed && typeof parsed === 'object') {
+          prefs.cats = parsed.cats || {};
+          prefs.words = parsed.words || {};
+          prefs.prices = Array.isArray(parsed.prices) ? parsed.prices : [];
+        }
+      }
+    } catch (e) {}
+    function savePrefs() {
+      try { localStorage.setItem(FY_KEY, JSON.stringify(prefs)); } catch (e) {}
+    }
+    function bumpCat(cat, w) {
+      if (!cat || cat === 'all') return;
+      prefs.cats[cat] = (prefs.cats[cat] || 0) + w;
+      savePrefs();
+    }
+    function bumpPrice(pr) {
+      pr = +pr;
+      if (!isFinite(pr)) return;
+      prefs.prices.push(pr);
+      if (prefs.prices.length > 20) prefs.prices = prefs.prices.slice(-20);
+      savePrefs();
+    }
+    function bumpWords(q) {
+      (q || '').toLowerCase().split(/\s+/).forEach(function (w) {
+        if (w.length > 2) {
+          var s = stem(w);
+          prefs.words[s] = (prefs.words[s] || 0) + 1;
+        }
+      });
+      savePrefs();
+    }
+    function avgPrice() {
+      if (!prefs.prices.length) return null;
+      var sum = 0;
+      prefs.prices.forEach(function (p) { sum += p; });
+      return sum / prefs.prices.length;
+    }
+    function fyScore(c) {
+      var s = 0;
+      s += (prefs.cats[c.dataset.cat] || 0) * 6;
+      Object.keys(prefs.words).forEach(function (w) {
+        if (c._hay.indexOf(w) !== -1) s += prefs.words[w] * 4;
+      });
+      var avg = avgPrice();
+      if (avg !== null) {
+        var d = Math.abs((+c.dataset.price) - avg);
+        s += Math.max(0, 12 - d / 10);
+      }
+      if (isAffiliate(c)) s += 3;
+      s += (+c.dataset.save || 0) / 10;
+      return s;
+    }
+    function renderFY() {
+      var fyGrid = document.getElementById('fy-grid');
+      if (!fyGrid) return;
+      var note = document.getElementById('fy-note');
+      var learned = Object.keys(prefs.cats).length + Object.keys(prefs.words).length + prefs.prices.length;
+      var picks = cards.slice().sort(function (a, b) { return fyScore(b) - fyScore(a); }).slice(0, 3);
+      fyGrid.innerHTML = '';
+      picks.forEach(function (c) {
+        var cl = c.cloneNode(true);
+        cl.classList.remove('hidden');
+        var a = cl.querySelector('a.btn');
+        if (a) {
+          a.addEventListener('click', function (e) {
+            bumpCat(c.dataset.cat, 5);
+            bumpPrice(c.dataset.price);
+            if ((a.getAttribute('href') || '') === '#') {
+              e.preventDefault();
+              a.textContent = 'Sample deal - live link coming';
+            }
+            renderFY();
+          });
+        }
+        fyGrid.appendChild(cl);
+      });
+      if (note) {
+        if (learned) {
+          var tops = Object.keys(prefs.cats).sort(function (a, b) { return prefs.cats[b] - prefs.cats[a]; }).slice(0, 2)
+            .map(function (k) { return CAT_LABELS[k] || k; });
+          var bits = [];
+          if (tops.length) bits.push(tops.join(' and '));
+          var avg = avgPrice();
+          if (avg !== null) bits.push('around $' + Math.round(avg));
+          note.textContent = 'Picked from what you browse on this site' + (bits.length ? ': ' + bits.join(', ') : '') + '. Stored only on this device, never sent to us.';
+        } else {
+          note.textContent = 'Today\'s top deals. As you browse categories, search, and open deals on this site, this spot learns what you shop for and reshapes itself, stored only on this device, never sent to us.';
+        }
+      }
+      var reset = document.getElementById('fy-reset');
+      if (reset) reset.classList.toggle('hidden', !learned);
+    }
+    if (cat0) bumpCat(cat0, 4);
+    cards.forEach(function (c) {
+      var a = c.querySelector('a.btn');
+      if (a) a.addEventListener('click', function () {
+        bumpCat(c.dataset.cat, 5);
+        bumpPrice(c.dataset.price);
+        renderFY();
+      });
+    });
+    var fyResetBtn = document.getElementById('fy-reset');
+    if (fyResetBtn) fyResetBtn.addEventListener('click', function () {
+      prefs = { cats: {}, words: {}, prices: [] };
+      try { localStorage.removeItem(FY_KEY); } catch (e) {}
+      renderFY();
+    });
+    renderFY();
+
     // Empty state: a silent dead end costs trust, so say what happened and offer a way back
     var noRes = document.createElement('div');
     noRes.className = 'noresults hidden';
@@ -123,6 +249,9 @@
     }
 
     [catSel, storeSel].forEach(function (el) { if (el) el.addEventListener('change', apply); });
+    if (catSel) catSel.addEventListener('change', function () { bumpCat(catSel.value, 3); renderFY(); });
+    if (searchIn) searchIn.addEventListener('change', function () { bumpWords(searchIn.value); renderFY(); });
+    if (hSearch) hSearch.addEventListener('change', function () { bumpWords(hSearch.value); renderFY(); });
     if (sortSel) sortSel.addEventListener('change', function () { sortCards(); apply(); });
     if (searchIn) searchIn.addEventListener('input', function () {
       if (hSearch && hSearch.value !== searchIn.value) hSearch.value = searchIn.value;
