@@ -95,11 +95,11 @@
     // No outside search or purchase history is used or available.
     var FY_KEY = 'mdh_fy_v1';
     var CAT_LABELS = {
-      'trucks-auto': 'Trucks & Auto', 'essentials': 'Essentials & Grocery',
-      'boots-tools': 'Work Boots, Workwear & Tools', 'kids': 'Kids & Family',
-      'hunting': 'Hunting, Fishing & Outdoors', 'farm': 'Farm, Ranch & Feed',
-      'winter': 'Winter & Home Heating', 'electronics': 'Phones & Electronics',
-      'trucker': 'Trucker Gear'
+      'home-power': 'Home & Power', 'tools': 'Tools & Workwear',
+      'trucks-auto': 'Trucks & Auto', 'kids': 'Kids & Family',
+      'essentials': 'Grocery & Home Essentials', 'pet': 'Pet & Animal',
+      'farm': 'Farm & Ranch', 'hunting': 'Hunting, Fishing & Outdoors',
+      'electronics': 'Electronics'
     };
     var prefs = { cats: {}, words: {}, prices: [] };
     try {
