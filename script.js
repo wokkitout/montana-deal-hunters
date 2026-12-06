@@ -640,10 +640,6 @@
     if (a.classList.contains('btn')) { a.classList.add('btn-sample'); a.textContent = 'Sample - live link coming'; }
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      if (!a.dataset.sampleNote) {
-        a.dataset.sampleNote = '1';
-        a.textContent = 'Sample deal - live link coming';
-      }
     });
   });
 
