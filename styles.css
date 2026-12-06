@@ -188,5 +188,7 @@ article.page .prices .save{font-size:1.15rem}
 .zip-clear{background:none;border:0;color:var(--orange-d);font-weight:700;font-size:.85rem;cursor:pointer;text-decoration:underline;padding:4px 2px}
 .stream-head{font-size:.8rem;font-weight:800;letter-spacing:1.2px;color:var(--navy);text-transform:uppercase;padding:6px 2px 0}
 .pickup-stamp{font-weight:700;color:var(--green-d)}
+.ph-logo{display:flex;align-items:center;justify-content:center;background:#fff}
+.ph-logo img{height:104px;width:auto;max-width:74%;object-fit:contain}
 .ph-mono{display:flex;align-items:center;justify-content:center;background:#eef6ee}
 .ph-mono .mono{color:var(--navy);text-shadow:none;font-size:2.1rem;line-height:1.15;padding:0 14px;text-align:center}
