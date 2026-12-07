@@ -508,8 +508,25 @@
       scheduleFill();
     }
 
+    // Nav highlight follows the view: the Locals tab lights up whenever the
+    // feed is filtered to Locals (via ?cat=locals or the department menu),
+    // otherwise Today's Deals carries the current-page mark.
+    function syncNav(cat) {
+      var links = document.querySelectorAll('nav.main a');
+      var deals = null, locals = null;
+      links.forEach(function (a) {
+        var h = a.getAttribute('href') || '';
+        if (h.indexOf('cat=locals') !== -1) locals = a;
+        else if (h === 'index.html' || h === './index.html' || h === '/') deals = a;
+      });
+      links.forEach(function (a) { a.removeAttribute('aria-current'); });
+      var on = (cat === 'locals' && locals) ? locals : deals;
+      if (on) on.setAttribute('aria-current', 'page');
+    }
+
     function apply() {
       var cat = catSel ? catSel.value : 'all';
+      syncNav(cat);
       var fySec = document.getElementById('for-you');
       if (fySec) fySec.style.display = (cat !== 'all') ? 'none' : '';
       var store = storeSel ? storeSel.value : 'all';
