@@ -72,3 +72,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | KitchenAid 6 Quart Bowl-Lift Stand Mixer RKSM60 (deal page, Dec 13, 2026) | kitchenaid-6qt-bowl-lift-mixer.jpg | https://www.ebay.com/itm/116159655778 (KitchenAid official listing hero photo) |
 | WOLFBOX 4000A Jump Starter with Air Compressor (deal page, Dec 14, 2026) | wolfbox-4000a-jump-starter.jpg | https://www.ebay.com/itm/226764649448 (eBay listing main photo, i.ebayimg.com k-wAAOSwxpdoLJVs) |
 | Columbia Minx IV Waterproof Insulated Boots (deal page, Dec 14, 2026) | columbia-minx-iv-boots.jpg | https://www.ebay.com/itm/128226316830 (eBay listing main photo, i.ebayimg.com 99gAAeSwRXJrEFW8) |
+| PawHut Pet Stairs (deal page, Dec 15, 2026) | pawhut-pet-stairs.jpg | https://www.ebay.com/itm/377372987604 (eBay listing main photo, Aosom CDN) |
+| Dyson V11 Outsize Cordless Vacuum (deal page, Dec 15, 2026) | dyson-v11-outsize.jpg | https://www.ebay.com/itm/277946898910 (eBay listing main photo, Dyson official store) |
