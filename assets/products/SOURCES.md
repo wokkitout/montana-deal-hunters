@@ -74,3 +74,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | Columbia Minx IV Waterproof Insulated Boots (deal page, Dec 14, 2026) | columbia-minx-iv-boots.jpg | https://www.ebay.com/itm/128226316830 (eBay listing main photo, i.ebayimg.com 99gAAeSwRXJrEFW8) |
 | PawHut Pet Stairs (deal page, Dec 15, 2026) | pawhut-pet-stairs.jpg | https://www.ebay.com/itm/377372987604 (eBay listing main photo, Aosom CDN) |
 | Dyson V11 Outsize Cordless Vacuum (deal page, Dec 15, 2026) | dyson-v11-outsize.jpg | https://www.ebay.com/itm/277946898910 (eBay listing main photo, Dyson official store) |
+| Milwaukee M18 FUEL Impact Driver (deal page, Dec 16, 2026) | milwaukee-m18-fuel-impact-driver.jpg | https://www.ebay.com/itm/295536898891 (eBay listing main photo, eBay CDN) |
+| PawHut Automatic Chicken Feeder (deal page, Dec 16, 2026) | pawhut-automatic-chicken-feeder.jpg | https://www.ebay.com/itm/353080871302 (eBay listing main photo, eBay CDN) |
