@@ -78,3 +78,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | PawHut Automatic Chicken Feeder (deal page, Dec 16, 2026) | pawhut-automatic-chicken-feeder.jpg | https://www.ebay.com/itm/353080871302 (eBay listing main photo, eBay CDN) |
 | iRobot Roomba j7+ (deal page, Dec 17, 2026) | irobot-roomba-j7-plus.jpg | https://www.ebay.com/itm/385640129467 (eBay listing main photo, eBay CDN) |
 | Logitech Astro A50 Gen 5 (deal page, Dec 17, 2026) | logitech-astro-a50-gen5.jpg | https://www.ebay.com/itm/800911696213 (eBay listing main photo, eBay CDN) |
+| eufy Indoor Cam E30 (deal page, Dec 18, 2026) | eufy-indoor-cam-e30.jpg | https://www.ebay.com/itm/388388731418 (eBay listing main photo, eBay CDN) |
+| WOLFBOX G840S Dash Cam (deal page, Dec 18, 2026) | wolfbox-g840s-dash-cam.jpg | https://www.ebay.com/itm/225469750799 (eBay listing main photo, eBay CDN) |
