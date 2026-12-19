@@ -80,3 +80,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | Logitech Astro A50 Gen 5 (deal page, Dec 17, 2026) | logitech-astro-a50-gen5.jpg | https://www.ebay.com/itm/800911696213 (eBay listing main photo, eBay CDN) |
 | eufy Indoor Cam E30 (deal page, Dec 18, 2026) | eufy-indoor-cam-e30.jpg | https://www.ebay.com/itm/388388731418 (eBay listing main photo, eBay CDN) |
 | WOLFBOX G840S Dash Cam (deal page, Dec 18, 2026) | wolfbox-g840s-dash-cam.jpg | https://www.ebay.com/itm/225469750799 (eBay listing main photo, eBay CDN) |
+| Roborock Qrevo Curv (deal page, Dec 19, 2026) | roborock-qrevo-curv.jpg | https://www.ebay.com/itm/406188823234 (product studio shot via image search, Vacuum Warehouse) |
+| Milwaukee M18 FUEL SAWZALL 2821-20 (deal page, Dec 19, 2026) | milwaukee-m18-fuel-sawzall.jpg | https://www.ebay.com/itm/304783679451 (Milwaukee catalog shot via image search, JB Tools) |
