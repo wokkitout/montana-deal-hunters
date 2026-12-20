@@ -82,3 +82,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | WOLFBOX G840S Dash Cam (deal page, Dec 18, 2026) | wolfbox-g840s-dash-cam.jpg | https://www.ebay.com/itm/225469750799 (eBay listing main photo, eBay CDN) |
 | Roborock Qrevo Curv (deal page, Dec 19, 2026) | roborock-qrevo-curv.jpg | https://www.ebay.com/itm/406188823234 (product studio shot via image search, Vacuum Warehouse) |
 | Milwaukee M18 FUEL SAWZALL 2821-20 (deal page, Dec 19, 2026) | milwaukee-m18-fuel-sawzall.jpg | https://www.ebay.com/itm/304783679451 (Milwaukee catalog shot via image search, JB Tools) |
+| PawHut Large Chicken Coop D51-072 (deal page, Dec 20, 2026) | pawhut-large-chicken-coop.jpg | https://www.ebay.com/itm/352140598689 (PawHut coop studio shot via image search, Amazon media CDN) |
+| PawHut Rabbit Hutch D3-0016 (deal page, Dec 20, 2026) | pawhut-rabbit-hutch.jpg | https://www.ebay.com/itm/350994244041 (PawHut D3-0016 studio shot via image search, MediaMarkt asset, green matte cropped) |
