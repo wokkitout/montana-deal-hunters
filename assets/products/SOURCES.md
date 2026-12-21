@@ -84,3 +84,4 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | Milwaukee M18 FUEL SAWZALL 2821-20 (deal page, Dec 19, 2026) | milwaukee-m18-fuel-sawzall.jpg | https://www.ebay.com/itm/304783679451 (Milwaukee catalog shot via image search, JB Tools) |
 | PawHut Large Chicken Coop D51-072 (deal page, Dec 20, 2026) | pawhut-large-chicken-coop.jpg | https://www.ebay.com/itm/352140598689 (PawHut coop studio shot via image search, Amazon media CDN) |
 | PawHut Rabbit Hutch D3-0016 (deal page, Dec 20, 2026) | pawhut-rabbit-hutch.jpg | https://www.ebay.com/itm/350994244041 (PawHut D3-0016 studio shot via image search, MediaMarkt asset, green matte cropped) |
+| Milwaukee M12 FUEL Impact Driver 3453-80 (deal page, Dec 21, 2026) | milwaukee-m12-fuel-impact-driver.jpg | https://www.ebay.com/itm/296297564460 (Milwaukee 3453-20 studio shot via image search, Amazon media CDN) |
