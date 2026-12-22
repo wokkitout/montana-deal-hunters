@@ -85,3 +85,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | PawHut Large Chicken Coop D51-072 (deal page, Dec 20, 2026) | pawhut-large-chicken-coop.jpg | https://www.ebay.com/itm/352140598689 (PawHut coop studio shot via image search, Amazon media CDN) |
 | PawHut Rabbit Hutch D3-0016 (deal page, Dec 20, 2026) | pawhut-rabbit-hutch.jpg | https://www.ebay.com/itm/350994244041 (PawHut D3-0016 studio shot via image search, MediaMarkt asset, green matte cropped) |
 | Milwaukee M12 FUEL Impact Driver 3453-80 (deal page, Dec 21, 2026) | milwaukee-m12-fuel-impact-driver.jpg | https://www.ebay.com/itm/296297564460 (Milwaukee 3453-20 studio shot via image search, Amazon media CDN) |
+| Dyson Airwrap i.d. HS08 (deal page, Dec 22, 2026) | dyson-airwrap-id.jpg | https://www.ebay.com/itm/940050665294 (Dyson HS08 Amber Silk studio shot, Dyson cloudfront image from the listing) |
+| EcoFlow DELTA 3 Extra Battery (deal page, Dec 22, 2026) | ecoflow-delta-3-extra-battery.jpg | https://www.ebay.com/itm/147706427820 (EcoFlow official product shot, ph.ecoflow.com CDN) |
