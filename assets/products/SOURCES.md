@@ -89,3 +89,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | EcoFlow DELTA 3 Extra Battery (deal page, Dec 22, 2026) | ecoflow-delta-3-extra-battery.jpg | https://www.ebay.com/itm/147706427820 (EcoFlow official product shot, ph.ecoflow.com CDN) |
 | WORX WG509 TRIVAC (deal page, Dec 23, 2026) | worx-wg509-trivac.jpg | https://www.ebay.com/itm/281493688144 (WORX WG509 studio shot, eBay CDN listing photo via image search) |
 | PawHut Chicken Coop D51-569 (deal page, Dec 23, 2026) | pawhut-wooden-chicken-coop-d51-569.jpg | https://www.ebay.com/itm/377135756374 (PawHut D51-569 white coop product shot, Amazon media CDN via image search) |
+| PawHut 5-in-1 Grooming Vacuum (deal page, Dec 24, 2026) | pawhut-grooming-vacuum.jpg | https://www.ebay.com/itm/297939938672 (PawHut 5-in-1 grooming vacuum product shot via image search, thehomedecor.us PawHut product photo) |
+| GOOLOO A5 Jump Starter (deal page, Dec 24, 2026) | gooloo-a5-jump-starter.jpg | https://www.ebay.com/itm/336727195414 (GOOLOO A5 studio shot, eBay CDN listing photo via image search) |
