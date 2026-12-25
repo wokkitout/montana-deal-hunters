@@ -91,3 +91,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | PawHut Chicken Coop D51-569 (deal page, Dec 23, 2026) | pawhut-wooden-chicken-coop-d51-569.jpg | https://www.ebay.com/itm/377135756374 (PawHut D51-569 white coop product shot, Amazon media CDN via image search) |
 | PawHut 5-in-1 Grooming Vacuum (deal page, Dec 24, 2026) | pawhut-grooming-vacuum.jpg | https://www.ebay.com/itm/297939938672 (PawHut 5-in-1 grooming vacuum product shot via image search, thehomedecor.us PawHut product photo) |
 | GOOLOO A5 Jump Starter (deal page, Dec 24, 2026) | gooloo-a5-jump-starter.jpg | https://www.ebay.com/itm/336727195414 (GOOLOO A5 studio shot, eBay CDN listing photo via image search) |
+| EcoFlow DELTA 3 Max (deal page, Dec 25, 2026) | ecoflow-delta-3-max.jpg | https://www.ebay.com/itm/146907875520 (EcoFlow DELTA 3 Max product shot, EcoFlow official site CDN via image search) |
+| LEGO Star Wars Yoda's Hut (deal page, Dec 25, 2026) | lego-star-wars-yoda-hut.jpg | https://www.ebay.com/itm/137148618115 (eBay CDN listing photo) |
