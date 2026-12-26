@@ -93,3 +93,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | GOOLOO A5 Jump Starter (deal page, Dec 24, 2026) | gooloo-a5-jump-starter.jpg | https://www.ebay.com/itm/336727195414 (GOOLOO A5 studio shot, eBay CDN listing photo via image search) |
 | EcoFlow DELTA 3 Max (deal page, Dec 25, 2026) | ecoflow-delta-3-max.jpg | https://www.ebay.com/itm/146907875520 (EcoFlow DELTA 3 Max product shot, EcoFlow official site CDN via image search) |
 | LEGO Star Wars Yoda's Hut (deal page, Dec 25, 2026) | lego-star-wars-yoda-hut.jpg | https://www.ebay.com/itm/137148618115 (eBay CDN listing photo) |
+| DURATECH 497 + WORKPRO pliers (deal page, Dec 26, 2026) | duratech-497-workpro-tool-set.jpg | https://www.ebay.com/itm/387844856363 (eBay CDN listing photo) |
+| Livestock Scale Kit 10000 lb (deal page, Dec 26, 2026) | livestock-scale-kit-10000.jpg | https://www.ebay.com/itm/366305824577 (eBay CDN listing photo) |
