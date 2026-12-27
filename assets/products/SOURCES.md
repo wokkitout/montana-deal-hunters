@@ -95,3 +95,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | LEGO Star Wars Yoda's Hut (deal page, Dec 25, 2026) | lego-star-wars-yoda-hut.jpg | https://www.ebay.com/itm/137148618115 (eBay CDN listing photo) |
 | DURATECH 497 + WORKPRO pliers (deal page, Dec 26, 2026) | duratech-497-workpro-tool-set.jpg | https://www.ebay.com/itm/387844856363 (eBay CDN listing photo) |
 | Livestock Scale Kit 10000 lb (deal page, Dec 26, 2026) | livestock-scale-kit-10000.jpg | https://www.ebay.com/itm/366305824577 (eBay CDN listing photo) |
+| Ninja CRISPi FN103CO (deal page, Dec 27, 2026) | ninja-crispi-fn103co.jpg | https://www.ebay.com/itm/327271846548 (eBay CDN listing photo via image search) |
+| PawHut Cat Litter Box Enclosure (deal page, Dec 27, 2026) | pawhut-cat-litter-box-enclosure.jpg | https://www.ebay.com/itm/376099416273 (PawHut official store product shot via image search) |
