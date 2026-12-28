@@ -97,3 +97,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | Livestock Scale Kit 10000 lb (deal page, Dec 26, 2026) | livestock-scale-kit-10000.jpg | https://www.ebay.com/itm/366305824577 (eBay CDN listing photo) |
 | Ninja CRISPi FN103CO (deal page, Dec 27, 2026) | ninja-crispi-fn103co.jpg | https://www.ebay.com/itm/327271846548 (eBay CDN listing photo via image search) |
 | PawHut Cat Litter Box Enclosure (deal page, Dec 27, 2026) | pawhut-cat-litter-box-enclosure.jpg | https://www.ebay.com/itm/376099416273 (PawHut official store product shot via image search) |
+| REDTIGER Dash Cam 4K Front and Rear (deal page, Dec 28, 2026) | redtiger-4k-dash-cam.jpg | https://www.ebay.com/itm/285320367972 (eBay CDN listing photo) |
+| LEGO Creator 3 in 1 Red Panda 31394 (deal page, Dec 28, 2026) | lego-creator-red-panda-31394.jpg | https://www.ebay.com/itm/128136118822 (eBay CDN listing photo) |
