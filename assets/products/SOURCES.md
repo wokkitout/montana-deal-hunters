@@ -99,3 +99,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | PawHut Cat Litter Box Enclosure (deal page, Dec 27, 2026) | pawhut-cat-litter-box-enclosure.jpg | https://www.ebay.com/itm/376099416273 (PawHut official store product shot via image search) |
 | REDTIGER Dash Cam 4K Front and Rear (deal page, Dec 28, 2026) | redtiger-4k-dash-cam.jpg | https://www.ebay.com/itm/285320367972 (eBay CDN listing photo) |
 | LEGO Creator 3 in 1 Red Panda 31394 (deal page, Dec 28, 2026) | lego-creator-red-panda-31394.jpg | https://www.ebay.com/itm/128136118822 (eBay CDN listing photo) |
+| WORX WG602 1700 PSI Electric Pressure Washer (deal page, Dec 29, 2026) | worx-wg602-pressure-washer.jpg | https://www.ebay.com/itm/394323808337 (product photo found via image search: WORX WG602 studio shot, Walmart media CDN) |
+| PETLIBRO Automatic Cat Feeder Wi-Fi 2L White (deal page, Dec 29, 2026) | petlibro-automatic-cat-feeder.jpg | https://www.ebay.com/itm/168895315160 (eBay CDN listing photo) |
