@@ -101,3 +101,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | LEGO Creator 3 in 1 Red Panda 31394 (deal page, Dec 28, 2026) | lego-creator-red-panda-31394.jpg | https://www.ebay.com/itm/128136118822 (eBay CDN listing photo) |
 | WORX WG602 1700 PSI Electric Pressure Washer (deal page, Dec 29, 2026) | worx-wg602-pressure-washer.jpg | https://www.ebay.com/itm/394323808337 (product photo found via image search: WORX WG602 studio shot, Walmart media CDN) |
 | PETLIBRO Automatic Cat Feeder Wi-Fi 2L White (deal page, Dec 29, 2026) | petlibro-automatic-cat-feeder.jpg | https://www.ebay.com/itm/168895315160 (eBay CDN listing photo) |
+| Outsunny Walk-in Greenhouse 11.5x9.8 ft (deal page, Dec 30, 2026) | outsunny-walk-in-greenhouse.jpg | https://www.ebay.com/itm/296144959004 (eBay CDN listing photo) |
+| EcoFlow RIVER 2 Pro 768Wh (deal page, Dec 30, 2026) | ecoflow-river-2-pro.jpg | https://www.ebay.com/itm/145074928569 (eBay CDN listing photo) |
