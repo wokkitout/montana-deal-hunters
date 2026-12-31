@@ -103,3 +103,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | PETLIBRO Automatic Cat Feeder Wi-Fi 2L White (deal page, Dec 29, 2026) | petlibro-automatic-cat-feeder.jpg | https://www.ebay.com/itm/168895315160 (eBay CDN listing photo) |
 | Outsunny Walk-in Greenhouse 11.5x9.8 ft (deal page, Dec 30, 2026) | outsunny-walk-in-greenhouse.jpg | https://www.ebay.com/itm/296144959004 (eBay CDN listing photo) |
 | EcoFlow RIVER 2 Pro 768Wh (deal page, Dec 30, 2026) | ecoflow-river-2-pro.jpg | https://www.ebay.com/itm/145074928569 (eBay CDN listing photo) |
+| WORX WG170.3 Trimmer/Edger (deal page, Dec 31, 2026) | worx-wg170-trimmer.jpg | https://www.ebay.com/itm/253584326006 (WORX WG170.3 manufacturer studio shot via image search, WORX live-prod CDN) |
+| PawHut Dog Agility Kit D07-004 (deal page, Dec 31, 2026) | pawhut-dog-agility-kit.jpg | https://www.ebay.com/itm/291781344632 (PawHut D07-004 product diagram, Aosom CDN via image search) |
