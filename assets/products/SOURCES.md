@@ -105,3 +105,5 @@ and resized locally (max 640px, JPEG). Product name -> local file -> source page
 | EcoFlow RIVER 2 Pro 768Wh (deal page, Dec 30, 2026) | ecoflow-river-2-pro.jpg | https://www.ebay.com/itm/145074928569 (eBay CDN listing photo) |
 | WORX WG170.3 Trimmer/Edger (deal page, Dec 31, 2026) | worx-wg170-trimmer.jpg | https://www.ebay.com/itm/253584326006 (WORX WG170.3 manufacturer studio shot via image search, WORX live-prod CDN) |
 | PawHut Dog Agility Kit D07-004 (deal page, Dec 31, 2026) | pawhut-dog-agility-kit.jpg | https://www.ebay.com/itm/291781344632 (PawHut D07-004 product diagram, Aosom CDN via image search) |
+| GOOLOO A7 Jump Starter (deal page, Jan 1, 2027) | gooloo-a7-jump-starter.jpg | https://www.ebay.com/itm/336843548124 (eBay CDN listing photo) |
+| Kids Skylar 2.0 Snow Boots All In Motion (deal page, Jan 1, 2027) | all-in-motion-skylar-snow-boots.jpg | https://www.ebay.com/itm/206677150243 (eBay CDN listing photo) |
